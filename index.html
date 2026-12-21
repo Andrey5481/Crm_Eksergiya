@@ -147,7 +147,78 @@ a{color:var(--accent-strong);text-decoration:none}
 .chip:hover{border-color:#b7c7ca;color:var(--text)}
 .chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
 .toolbar-count{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
-.toolbar-stat{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.seg{display:inline-flex;background:#e9f0f1;border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px;flex:none}
+.seg-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:7px;cursor:pointer}
+.seg-btn:hover{color:var(--text);background:rgba(0,0,0,.04)}
+.seg-btn.active{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(20,40,50,.13)}
+.client-dev-list{display:flex;flex-direction:column;gap:14px}
+.client-dev-card{padding:14px 16px}
+.client-dev-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.client-dev-name{font-size:15px;color:var(--text);display:block;margin-bottom:2px}
+.client-dev-head .cell-sub{display:block}
+.client-dev-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.client-dev-card{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.client-dev-card:hover{border-color:#b9cdd2;box-shadow:0 3px 12px rgba(20,40,50,.07)}
+.client-window-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.client-window-name{font-family:var(--display);font-size:18px;font-weight:600;line-height:1.2;color:var(--text)}
+.client-window-sum{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.client-window .reg-table{min-width:980px}
+.client-window .reg-table th{position:static}
+.client-window .form-block:last-child{margin-bottom:0}
+.client-window .table-scroll{border:1px solid var(--line);border-radius:10px;background:#fff}
+.reg-table tbody tr.client-group-row{position:sticky;top:34px;z-index:1;background:#edf5f7}
+.reg-table tbody tr.client-group-row:hover{background:#e6f0f3}
+.reg-table tbody tr.client-group-row td{background:#edf5f7;border-top:2px solid #c4d9e0;border-bottom:1px solid #c4d9e0;padding:9px 12px;box-shadow:none}
+.reg-table tbody tr.client-group-row:hover td{background:#e6f0f3}
+.cg-wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cg-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cg-name{font-family:var(--display);font-size:15px;font-weight:600;color:var(--text);line-height:1.25}
+.cg-overdue{display:inline-flex;align-items:center;gap:3px;margin-left:7px;background:#fbe7e5;color:#9b3229;border-radius:10px;padding:1px 7px;font-family:"Segoe UI",sans-serif;font-size:10px;font-weight:700;vertical-align:middle}
+.cg-overdue .icon{width:11px;height:11px}
+.cg-meta{font-size:11px;color:var(--muted);line-height:1.4}
+.cg-meta strong{color:var(--text);font-weight:600}
+.client-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.client-card{padding:13px 15px;cursor:pointer;transition:border-color .15s,box-shadow .15s;display:flex;flex-direction:column;gap:8px}
+.client-card:hover{border-color:#b9cdd2;box-shadow:0 4px 14px rgba(20,40,50,.09)}
+.cc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cc-name{font-family:var(--display);font-size:15px;font-weight:600;color:var(--text);line-height:1.25;margin-bottom:2px}
+.cc-top .cell-sub{display:block}
+.cc-count{flex:none;font-size:10.5px;font-weight:700;color:#345864;background:#e9f2f4;border:1px solid #cfe0e4;border-radius:12px;padding:3px 8px;white-space:nowrap}
+.cc-sum{display:flex;gap:5px;flex-wrap:wrap}
+.cc-statuses{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.cc-st{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted)}
+.cc-st b{font-family:var(--display);font-size:11.5px;color:var(--text)}
+.cc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line-soft);padding-top:8px;margin-top:auto}
+.cc-receipt{font-size:11px;color:var(--muted);line-height:1.35}
+.cc-receipt strong{color:var(--text)}
+.acc-list{display:flex;flex-direction:column;gap:8px}
+.acc-item{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.acc-item.overdue{border-color:#e6b3ad;box-shadow:inset 4px 0 0 var(--red)}
+.acc-item.open{border-color:#9fc0c9;box-shadow:0 3px 12px rgba(20,40,50,.08)}
+.acc-item.open.overdue{border-color:#e6b3ad}
+.acc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;cursor:pointer;background:#fbfdfd}
+.acc-head:hover{background:#f1f8f9}
+.acc-sum{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.25fr) 34px;gap:8px;align-items:center;flex:1;min-width:0;cursor:inherit}
+.acc-col{min-width:0}
+.acc-col > span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin-bottom:1px}
+.acc-col > strong{display:block;font-size:12px;font-weight:600;line-height:1.3;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-col > small{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-chev{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#5e7c86;transition:transform .15s}
+.acc-item.open .acc-chev{transform:rotate(90deg);color:var(--accent)}
+.acc-body{border-top:1px solid var(--line);padding:11px 12px 12px;background:#fff}
+.cdb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+.cdb-done{font-size:11px;color:var(--muted);line-height:1.3}
+@media(max-width:700px){.cdb-grid{grid-template-columns:1fr}.cdb-item.wide{grid-column:span 1}}
+.cdb-sub{font-size:11px;color:var(--muted);line-height:1.4;margin-top:2px}
+.cdb-flags{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px}
+.cdb-actions{display:flex;align-items:center;gap:5px;flex:none;flex-wrap:wrap}
+.cdb-item{min-width:0}
+.cdb-item > span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:1px}
+.cdb-item > strong{display:block;font-size:12px;font-weight:500;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
+.cdb-item.wide{grid-column:span 3}
+.acc-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft)}
+@media(max-width:700px){.acc-sum{grid-template-columns:1fr 1fr;} .acc-col:nth-child(3),.acc-col:nth-child(4){grid-column:span 1}}
+@media(max-width:520px){.acc-sum{grid-template-columns:1fr 34px;} .acc-col:nth-child(1),.acc-col:nth-child(2),.acc-col:nth-child(3),.acc-col:nth-child(4){grid-column:span 1} .acc-chev{grid-column:1;grid-row:1;justify-self:end}}.toolbar-stat{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--muted);white-space:nowrap}
 .toolbar-stat strong{font-family:var(--display);font-size:15px;color:var(--text);font-weight:600}
 .select{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 9px;font-size:12.5px;color:var(--text)}
 .select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(43,107,130,.13)}
@@ -610,7 +681,7 @@ function defaultTermDays(name){
   if(s.indexOf('диагност') >= 0) return 3;
   return 3;
 }
-function isFlowmeterName(name){ return /расходомер/i.test(String(name||'')); }
+function isFlowmeterName(name){ return /расходомер|ПРЭМ/i.test(String(name||'')); }
 function parseDiameter(name){ var m = String(name||'').match(/Ду\s*(\d+)/i); return m ? 'Ду '+m[1] : ''; }
 function plural(n, one, few, many){
   var a = Math.abs(n)%100, b = Math.abs(n)%10;
@@ -758,7 +829,7 @@ function createDemo(){
 function createSeed(){
   return {
     "version":  1,
-    "exportedAt":  "2026-12-16T19:04:43.2628087Z",
+    "exportedAt":  "2026-12-21T14:58:02.3833246Z",
     "settings":  {
                      "company":  "ООО «Эксергия»",
                      "inn":  "7800000001",
@@ -775,7 +846,8 @@ function createSeed(){
                      "accountant":  "",
                      "receiver":  "",
                      "diagnosisDays":  3,
-                     "demoHidden":  false
+                     "demoHidden":  false,
+                     "excelFillRev":  1
                  },
     "clients":  [
                     {
@@ -796,7 +868,7 @@ function createSeed(){
                         "inn":  "",
                         "kpp":  "",
                         "contact":  "",
-                        "phone":  "",
+                        "phone":  "952 918 33 71",
                         "email":  "",
                         "address":  "",
                         "note":  "",
@@ -808,7 +880,7 @@ function createSeed(){
                         "inn":  "",
                         "kpp":  "",
                         "contact":  "",
-                        "phone":  "",
+                        "phone":  "902 863 93 34",
                         "email":  "",
                         "address":  "",
                         "note":  "",
@@ -1120,7 +1192,7 @@ function createSeed(){
                         "inn":  "",
                         "kpp":  "",
                         "contact":  "",
-                        "phone":  "",
+                        "phone":  "903 930 19 94",
                         "email":  "",
                         "address":  "",
                         "note":  "",
@@ -1133,7 +1205,7 @@ function createSeed(){
                         "kpp":  "",
                         "contact":  "",
                         "phone":  "",
-                        "email":  "",
+                        "email":  "svn66@mail.ru",
                         "address":  "",
                         "note":  "",
                         "demo":  false
@@ -1830,13 +1902,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "170348",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Прибор затопило, диагностика ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Затопленный прибор, неоднородная торцевая футировка; Счёт: сч 606 от 26.05.2026; вышел на связь 21.10.2026 / в офисе 04/12",
+                        "comment":  "Причина: Затопленный прибор, неоднородная торцевая футировка; Счёт: сч 606 от 26.05.2026; Примечание: Жду решения 15.05. Клиенту отправлен счет без реквизитов, клиент на связь не выходит; вышел на связь 21.10.2026 / в офисе 04/12",
                         "actualDefect":  "Затопленный прибор, неоднородная торцевая футировка",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -1857,13 +1930,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "757331",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "ремонт ПОВТОРНО (через соглс)",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Частично сгнившая плата, возможно вода в полости",
+                        "comment":  "Причина: Частично сгнившая плата, возможно вода в полости; Примечание: Забрали прибор, от ремонта отказались",
                         "actualDefect":  "Частично сгнившая плата, возможно вода в полости",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -1884,13 +1958,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "302432",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Диагностика",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Неисправен доп имп. Выход; Счёт: сч 191 от 26.10.2026",
+                        "comment":  "Причина: Неисправен доп имп. Выход; Счёт: сч 191 от 26.10.2026; Примечание: Жду решения 05.10. Ждём решения заказчика Клиенту отправлен счет, клиент на связь не выходит",
                         "actualDefect":  "Неисправен доп имп. Выход",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -1911,6 +1986,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "26-234308",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "гарантийный ремонт ",
@@ -1938,13 +2014,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "20-138575",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Ремонт, неисправные каналы температуры",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "",
+                        "comment":  "Примечание: Жду решения/  Ждём решения заказчика СА /Ремонт вычислителя не будем проводить 09/12",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -1965,13 +2042,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "19-075058",
                         "diameter":  "",
+                        "defYear":  "2019",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Диагностика",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Неисправны каналы Т; Счёт: сч 212 от 08.12.2026; Протокол: 04\\12 ПГ; в офисе 10/12",
+                        "comment":  "Причина: Неисправны каналы Т; Счёт: сч 212 от 08.12.2026; Примечание: Жду решения 16.11 ремонт; Протокол: 04\\12 ПГ; Свидетельство забрал: +; в офисе 10/12",
                         "actualDefect":  "Неисправны каналы Т ",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -1992,13 +2070,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "151779",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Диагностика",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Неисправны каналы Т и G1; Протокол: 04\\12 ПГ; в офисе 10/12",
+                        "comment":  "Причина: Неисправны каналы Т и G1; Примечание: Жду решения 16.11 ремонт; Протокол: 04\\12 ПГ; Свидетельство забрал: +; в офисе 10/12",
                         "actualDefect":  "Неисправны каналы Т и G1",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2019,13 +2098,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "311165",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "диагностика,не работает ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Сгорел проц., на основании фотоматериалов признан Негарантийным",
+                        "comment":  "Причина: Сгорел проц., на основании фотоматериалов признан Негарантийным; Примечание: Жду решения 01.12 / Ждём решения заказчика",
                         "actualDefect":  "Сгорел проц., на основании фотоматериалов признан Негарантийным",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2046,6 +2126,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "2411002210",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "диагностика,не работает ",
@@ -2073,6 +2154,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "2411002211",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "диагностика,не работает ",
@@ -2100,13 +2182,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "843296",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "диагностика,не работает ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Сгорел выходные каскады F1, на основании фотоматериалов признан Негарантийным",
+                        "comment":  "Причина: Сгорел выходные каскады F1, на основании фотоматериалов признан Негарантийным; Примечание: Жду решения 01.12 / Ждём решения заказчика",
                         "actualDefect":  "Сгорел выходные каскады F1, на основании фотоматериалов признан Негарантийным",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2127,13 +2210,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "843292",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "диагностика,не работает ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Сгорел выходные каскады F1, на основании фотоматериалов признан Негарантийным",
+                        "comment":  "Причина: Сгорел выходные каскады F1, на основании фотоматериалов признан Негарантийным; Примечание: Жду решения 01.12 / Ждём решения заказчика",
                         "actualDefect":  "Сгорел выходные каскады F1, на основании фотоматериалов признан Негарантийным",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2154,13 +2238,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "16-043460",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "ремонт (нет данных)",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: не вкл.  от батарейки",
+                        "comment":  "Причина: не вкл.  от батарейки; Примечание: Жду решения 14.12.",
                         "actualDefect":  "не вкл.  от батарейки",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2181,13 +2266,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "075931",
                         "diameter":  "",
+                        "defYear":  "2006",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 213 от 08.12.2026; Протокол: 04\\12 ПА",
+                        "comment":  "Счёт: сч 213 от 08.12.2026; Примечание: в офисе 08/12 забрали 08/12; Протокол: 04\\12 ПА; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2208,13 +2294,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "309692",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Диагностика (гроза)  ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Нет Т1 или Т2",
+                        "comment":  "Причина: Нет Т1 или Т2; Примечание: Жду решения 14.12.",
                         "actualDefect":  "Нет Т1 или Т2",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2235,13 +2322,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "578142",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "не баланс масс (повторно)",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: врал +3%; Счёт: повторно; Протокол: *",
+                        "comment":  "Причина: врал +3%; Счёт: повторно; Примечание: в офисе 08/12; Протокол: *",
                         "actualDefect":  "врал +3%",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2262,13 +2350,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "578146",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: *",
+                        "comment":  "Примечание: в офисе 08/12; Протокол: *",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2289,13 +2378,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "805472",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  " ремонт, поверка",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Примечание: Николай сказал - делаем срочно; Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2316,13 +2406,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "805715",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  " ремонт, поверка",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Примечание: Николай сказал - делаем срочно; Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2343,13 +2434,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "337935",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "на гарантии, нет связи с вычислителем",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: *",
+                        "comment":  "Примечание: в офисе 04/12; Протокол: *",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2370,13 +2462,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "0068",
                         "diameter":  "",
+                        "defYear":  "2005",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка НЕ МЕНЯТЬ БАТ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 214 от 08.12.2026; Протокол: 04\\12 ПГ",
+                        "comment":  "Счёт: сч 214 от 08.12.2026; Примечание: в офисе 08/12 забрал 8/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2397,13 +2490,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "52109",
                         "diameter":  "",
+                        "defYear":  "2011",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка НЕ МЕНЯТЬ БАТ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Примечание: в офисе 08/12 забрал 8/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2424,13 +2518,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "339489",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12 т",
+                        "comment":  "Примечание: в офисе 04/12 забрал 8/12; Протокол: 01\\12 т",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2451,13 +2546,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "350718",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12 т",
+                        "comment":  "Примечание: в офисе 04/12 забрал 8/12; Протокол: 01\\12 т",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2478,13 +2574,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "2362\\А",
                         "diameter":  "",
+                        "defYear":  "2011",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Примечание: в офисе 08/12 забрал 8/12; Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2505,6 +2602,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "313847",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "не считает",
@@ -2532,13 +2630,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "18-068273",
                         "diameter":  "",
+                        "defYear":  "2018",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ЗАМ БАТ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 215 от 08.15.2026 + ремонт; Протокол: 04\\12 ПГ",
+                        "comment":  "Счёт: сч 215 от 08.15.2026 + ремонт; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2559,13 +2658,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "20-158546",
                         "diameter":  "",
+                        "defYear":  "2020",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ЗАМ БАТ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2586,13 +2686,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "797369",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2613,13 +2714,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "797361",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2640,13 +2742,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "799687",
                         "diameter":  "",
+                        "defYear":  "2022",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПА",
+                        "comment":  "Протокол: 04\\12 ПА; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2667,13 +2770,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "796191",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2694,13 +2798,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "648451",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка (не работает)",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "",
+                        "comment":  "Счёт от: ЗАЛИТ",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2721,6 +2826,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "1219/А",
                         "diameter":  "",
+                        "defYear":  "2023",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -2748,6 +2854,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "13888/А",
                         "diameter":  "",
+                        "defYear":  "2022",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -2775,13 +2882,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "А857755",
                         "diameter":  "",
+                        "defYear":  "2022",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2802,13 +2910,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "А857845",
                         "diameter":  "",
+                        "defYear":  "2022",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2829,13 +2938,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "А857754",
                         "diameter":  "",
+                        "defYear":  "2022",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2856,13 +2966,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "124061",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 216 от 08.12.2026; Протокол: 01\\12",
+                        "comment":  "Счёт: сч 216 от 08.12.2026; Примечание: в офисе 04.12.2026; Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2883,13 +2994,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "130413",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2910,13 +3022,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "9769/А брак",
                         "diameter":  "",
+                        "defYear":  "2008",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2937,13 +3050,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "277336",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2964,13 +3078,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "377629",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Диагностика",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: Катушки 10 Ом; Протокол: 01\\12",
+                        "comment":  "Причина: Катушки 10 Ом; Примечание: Жду решения 12.11 катушки? Передала Ду 20 23\\11; Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "Катушки 10 Ом",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -2991,13 +3106,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "059695",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "диагностика(расход 0)",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 1599 от 08.12.2026; Протокол: *",
+                        "comment":  "Счёт: сч 1599 от 08.12.2026; Примечание: в офисе 08/12; Протокол: *",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3018,13 +3134,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "401004",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "диагностика рагант",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 1600 от 08.12.2026; Протокол: *",
+                        "comment":  "Счёт: сч 1600 от 08.12.2026; Примечание: в офисе 08/12 забарал 10/12; Протокол: *",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3045,13 +3162,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "65164",
                         "diameter":  "",
+                        "defYear":  "2013",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ЗАМ БАТ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 1601 от 08.12.2026; Протокол: 04\\12 ПГ",
+                        "comment":  "Счёт: сч 1601 от 08.12.2026; Примечание: в офисе 08/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3072,13 +3190,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "491952",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Примечание: в офисе 08/12; Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3099,13 +3218,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "488940",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Примечание: в офисе 08/12; Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3126,13 +3246,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "488848",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Примечание: в офисе 08/12; Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3153,13 +3274,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "5740/А",
                         "diameter":  "",
+                        "defYear":  "2012",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 01\\12",
+                        "comment":  "Примечание: в офисе 08/12; Протокол: 01\\12",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3180,13 +3302,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "033618",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "диагностика (возможно поверка после ремонта)",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: обрыв катушек, плата v18; Счёт: сч 1641 от 16.12.2026 цены СА; Протокол: готов 15.12.",
+                        "comment":  "Причина: обрыв катушек, плата v18; Счёт: сч 1641 от 16.12.2026 цены СА; Примечание: Завадский сказал делаем, катушки б/у; Протокол: готов 15.12.",
                         "actualDefect":  "обрыв катушек, плата v18",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3207,6 +3330,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "283236",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Диагностика",
@@ -3234,13 +3358,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "60027",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Диагностика (не ведет архив)",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 1638 от 15.12.2026",
+                        "comment":  "Счёт: сч 1638 от 15.12.2026; Примечание: Жду решения 03.12.",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3261,13 +3386,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "1054/А",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: контр; Протокол: 01\\12",
+                        "comment":  "Счёт: контр; Примечание: забрали в д; Протокол: 01\\12; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3288,13 +3414,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "801139",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 1607 от 10.12.2026; Протокол: 10/12т",
+                        "comment":  "Счёт: сч 1607 от 10.12.2026; Протокол: 10/12т; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3315,13 +3442,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "0108971",
                         "diameter":  "",
+                        "defYear":  "2018",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3342,13 +3470,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "833104",
                         "diameter":  "",
+                        "defYear":  "2024",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: пломба24года ивтрейд",
+                        "comment":  "Причина: пломба24года ивтрейд; Примечание: это же ииса приборы они ж готовы были или что?",
                         "actualDefect":  "пломба24года ивтрейд",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3369,6 +3498,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "834525",
                         "diameter":  "",
+                        "defYear":  "2024",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "",
@@ -3396,6 +3526,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "406031",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "ремонт (показывает в 10 раз меньше)",
@@ -3423,13 +3554,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "20-117252",
                         "diameter":  "",
+                        "defYear":  "2020",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3450,13 +3582,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "54047 х,г",
                         "diameter":  "",
+                        "defYear":  "2022",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3477,13 +3610,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "254543",
                         "diameter":  "",
+                        "defYear":  "2022",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3504,13 +3638,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "254537",
                         "diameter":  "",
+                        "defYear":  "2022",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3531,13 +3666,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "21319112",
                         "diameter":  "",
+                        "defYear":  "2021",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3558,13 +3694,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "21319118",
                         "diameter":  "",
+                        "defYear":  "2021",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3585,13 +3722,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "72488",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Поверка (при необходимости ЗАМ БАТ)",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 217  от 08.12.2026; Протокол: 04\\12 ПГ",
+                        "comment":  "Счёт: сч 217  от 08.12.2026; Примечание: в офисе 08/12 забрали 08/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3612,13 +3750,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "303904",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Диагностика ( Т1 иТ2 не работают) гарантийный",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Причина: 2 Чип емкость менее 1Мом, ХТ=3. На основании фотоматериалов признан - негарантийным",
+                        "comment":  "Причина: 2 Чип емкость менее 1Мом, ХТ=3. На основании фотоматериалов признан - негарантийным; Примечание: Жду решения 14.12.",
                         "actualDefect":  "2 Чип емкость менее 1Мом, ХТ=3. На основании фотоматериалов признан - негарантийным",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3639,13 +3778,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "70729",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Поверка (при необходимости ЗАМ БАТ)",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: сч 218 от 08.12.2026; Протокол: 04\\12 ПГ",
+                        "comment":  "Счёт: сч 218 от 08.12.2026; Примечание: в офисе 10/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3666,13 +3806,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "025388",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3693,13 +3834,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "036331",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3720,13 +3862,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "020328",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 т",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 04\\12 т",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3747,13 +3890,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "456/А",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПА",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 04\\12 ПА; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3774,6 +3918,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "843897",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Продавлен",
@@ -3801,13 +3946,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "191954",
                         "diameter":  "",
+                        "defYear":  "2013",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ЗАМ БАТ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: ???; Протокол: 04\\12 ПГ",
+                        "comment":  "Счёт: ???; Примечание: в офисе 10/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3828,13 +3974,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "030839",
                         "diameter":  "",
+                        "defYear":  "2013",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3855,13 +4002,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "031666",
                         "diameter":  "",
+                        "defYear":  "2013",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПГ",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 04\\12 ПГ; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3882,13 +4030,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "2169/А",
                         "diameter":  "",
+                        "defYear":  "2013",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 04\\12 ПА",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 04\\12 ПА; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3909,6 +4058,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "219080",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "ремонт (без поверки, батарейку не менять)",
@@ -3936,13 +4086,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "14437",
                         "diameter":  "",
+                        "defYear":  "2022",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ЗАМ БАТ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 10\\12 ПГ",
+                        "comment":  "Примечание: в офисе 16/12; Протокол: 10\\12 ПГ",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3963,13 +4114,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "360320",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "ремонт, поверка",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: готов 15.12",
+                        "comment":  "Примечание: в офисе 16/12; Протокол: готов 15.12",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -3990,13 +4142,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "26301",
                         "diameter":  "",
+                        "defYear":  "2018",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ЗАМ БАТ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Счёт: са; Протокол: 10\\12 ПГ",
+                        "comment":  "Счёт: са; Примечание: в офисе 10/12; Протокол: 10\\12 ПГ",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -4017,13 +4170,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "693593",
                         "diameter":  "",
+                        "defYear":  "2017",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 10\\12 ПГ",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 10\\12 ПГ",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -4044,13 +4198,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "693590",
                         "diameter":  "",
+                        "defYear":  "2017",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 10\\12 ПГ",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 10\\12 ПГ",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -4071,13 +4226,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "16940/А",
                         "diameter":  "",
+                        "defYear":  "2017",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 10\\12 ПА",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 10\\12 ПА",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -4098,13 +4254,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "693556",
                         "diameter":  "",
+                        "defYear":  "2017",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 10/12 т",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 10/12 т; Свидетельство забрал: +",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -4125,13 +4282,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "503293",
                         "diameter":  "",
+                        "defYear":  "2018",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 10\\12 ПГ",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 10\\12 ПГ",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -4152,13 +4310,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "503294",
                         "diameter":  "",
+                        "defYear":  "2018",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: 10\\12 ПГ",
+                        "comment":  "Примечание: в офисе 10/12; Протокол: 10\\12 ПГ",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -4179,6 +4338,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "380",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "не баланс масс",
@@ -4206,6 +4366,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "391",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "",
@@ -4233,6 +4394,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "575543",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка СРОЧНО",
@@ -4260,6 +4422,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "575386",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка СРОЧНО",
@@ -4287,6 +4450,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "45292",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ЗАМ БАТ СРОЧНО",
@@ -4314,6 +4478,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "20833/А",
                         "diameter":  "",
+                        "defYear":  "2013",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка СРОЧНО",
@@ -4341,6 +4506,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "72428",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Поверка (при необходимости ЗАМ БАТ)",
@@ -4368,13 +4534,14 @@ function createSeed(){
                         "model":  "",
                         "serial":  "604184 ",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
                         "passportOriginal":  false,
                         "warranty":  false,
                         "warrantyComment":  "",
-                        "comment":  "Протокол: готов 15.12",
+                        "comment":  "Примечание: в офисе 16/12 забарал тоже 16; Протокол: готов 15.12",
                         "actualDefect":  "",
                         "diagnosedBy":  "",
                         "diagnosedAt":  "",
@@ -4395,6 +4562,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "22-167397",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "Засвеченный экран, гарантия?",
@@ -4422,6 +4590,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "46156",
                         "diameter":  "",
+                        "defYear":  "2014",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ЗАМ БАТ",
@@ -4449,6 +4618,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "624499",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4476,6 +4646,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "624046",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4503,6 +4674,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "20801/А",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4530,6 +4702,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "628207",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4557,6 +4730,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "20809/А",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4584,6 +4758,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "494098",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4611,6 +4786,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "721841",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4638,6 +4814,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "714647",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4665,6 +4842,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "14381/А",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4692,6 +4870,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "719107",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4719,6 +4898,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "704388",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -4746,6 +4926,7 @@ function createSeed(){
                         "model":  "",
                         "serial":  "14409/А",
                         "diameter":  "",
+                        "defYear":  "",
                         "location":  "office",
                         "qty":  1,
                         "defectIntake":  "поверка ",
@@ -5868,6 +6049,7 @@ function normalizeState(raw){
   settings.company = settings.company || defs.company;
   settings.diagnosisDays = Math.min(30, Math.max(1, Math.round(num(st.diagnosisDays, defs.diagnosisDays)) || defs.diagnosisDays));
   settings.demoHidden = !!st.demoHidden;
+  settings.excelFillRev = Math.max(0, Math.round(num(st.excelFillRev, 0)));
 
   var clients = Array.isArray(src.clients) ? src.clients.filter(function(c){ return c && c.id && c.name; }).map(function(c){
     return {id:String(c.id), name:String(c.name).slice(0,180), inn:String(c.inn||'').slice(0,20), kpp:String(c.kpp||'').slice(0,20), contact:String(c.contact||'').slice(0,140), phone:String(c.phone||'').slice(0,45), email:String(c.email||'').slice(0,120), address:String(c.address||'').slice(0,220), note:String(c.note||'').slice(0,500), demo:!!c.demo};
@@ -5883,12 +6065,48 @@ function normalizeState(raw){
     return {id:String(x.id), number:String(x.number).slice(0,40), date:parseISO(x.date) ? x.date : todayISO(), clientId:String(x.clientId), contact:String(x.contact||'').slice(0,140), phone:String(x.phone||'').slice(0,45), email:String(x.email||'').slice(0,120), inn:String(x.inn||'').slice(0,20), diagnosticDue:parseISO(x.diagnosticDue) ? x.diagnosticDue : addDays(settings.diagnosisDays, parseISO(x.date) ? x.date : todayISO()), acceptedBy:String(x.acceptedBy||settings.receiver||'').slice(0,100), comment:String(x.comment||'').slice(0,500), createdAt:x.createdAt || x.date || todayISO(), demo:!!x.demo};
   }) : [];
   var iids = {}; intakes.forEach(function(x){ iids[x.id] = true; });
+  var clientById = {}; clients.forEach(function(c){ clientById[c.id] = c; });
+  var intakeMerged = {};
+  intakes.sort(function(a,b){
+    if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+    var an = parseInt(String(a.number).replace(/\D/g,''),10) || 0, bn = parseInt(String(b.number).replace(/\D/g,''),10) || 0;
+    return an - bn;
+  });
+  var intakesByClient = {};
+  intakes.forEach(function(it){ (intakesByClient[it.clientId] = intakesByClient[it.clientId] || []).push(it); });
+  var mergedIntakes = [];
+  Object.keys(intakesByClient).forEach(function(cid){
+    var list = intakesByClient[cid], keep = list[0];
+    mergedIntakes.push(keep);
+    list.slice(1).forEach(function(x){
+      intakeMerged[x.id] = keep.id;
+      if(!keep.contact && x.contact) keep.contact = x.contact;
+      if(!keep.phone && x.phone) keep.phone = x.phone;
+      if(!keep.email && x.email) keep.email = x.email;
+      if(!keep.inn && x.inn) keep.inn = x.inn;
+      if(!keep.acceptedBy && x.acceptedBy) keep.acceptedBy = x.acceptedBy;
+      if(x.comment && String(x.comment).trim() && String(keep.comment||'').indexOf(x.comment) < 0) keep.comment = (keep.comment ? keep.comment + '; ' : '') + x.comment;
+    });
+  });
+  intakes = mergedIntakes;
+  intakes.forEach(function(it){
+    var c = clientById[it.clientId]; if(!c) return;
+    if(!c.contact && it.contact) c.contact = String(it.contact).slice(0,140);
+    if(!c.phone && it.phone) c.phone = String(it.phone).slice(0,45);
+    if(!c.email && it.email) c.email = String(it.email).slice(0,120);
+    if(!c.inn && it.inn) c.inn = String(it.inn).slice(0,20);
+  });
+  intakes.forEach(function(it){
+    var c = clientById[it.clientId]; if(!c) return;
+    it.contact = c.contact || ''; it.phone = c.phone || ''; it.email = c.email || ''; it.inn = c.inn || '';
+  });
 
   var devices = Array.isArray(src.devices) ? src.devices.filter(function(d){ return d && d.id && d.name && iids[d.intakeId] && cids[d.clientId]; }).map(function(d){
     var status = DEVICE_STATUS[d.status] ? d.status : 'accepted';
     return {
-      id:String(d.id), intakeId:String(d.intakeId), clientId:String(d.clientId), name:String(d.name).slice(0,160), model:String(d.model||'').slice(0,100), serial:String(d.serial||'').slice(0,100),
+id:String(d.id), intakeId:String(intakeMerged[d.intakeId] || d.intakeId), clientId:String(d.clientId), name:String(d.name).slice(0,160), model:String(d.model||'').slice(0,100), serial:String(d.serial||'').slice(0,100),
       diameter:d.diameter ? String(d.diameter).slice(0,20) : parseDiameter(d.name),
+      defYear:String(d.defYear||'').slice(0,20),
       location:(d.location === 'flow' ? 'flow' : 'office'),
       qty:Math.max(1, Math.round(num(d.qty,1))), defectIntake:String(d.defectIntake||'').slice(0,500), passportOriginal:!!d.passportOriginal, warranty:!!d.warranty,
       warrantyComment:String(d.warrantyComment||'').slice(0,500), comment:String(d.comment||'').slice(0,500), actualDefect:String(d.actualDefect||'').slice(0,700),
@@ -5926,15 +6144,62 @@ function normalizeState(raw){
 }
 function proposalsCountHint(list){ return (Array.isArray(list) ? list.length : 0) + 1; }
 
+function mergeSeedComment(cur, full){
+  cur = String(cur||'').trim(); full = String(full||'').trim();
+  if(!full) return cur;
+  if(!cur) return full;
+  var parts = full.split('; ');
+  var missing = parts.filter(function(p){ return p && cur.indexOf(p) < 0; });
+  if(!missing.length) return cur;
+  return (cur + '; ' + missing.join('; ')).slice(0,500);
+}
+function applyExcelSeedFill(st, seed){
+  var imported = st.devices.some(function(d){ return /^dI\d+$/.test(String(d.id)); });
+  var userReal = st.devices.some(function(d){ return !d.demo && !/^dI\d+$/.test(String(d.id)); });
+  if(!imported && !userReal){
+    ['clients','employees','intakes','devices','works','tasks','proposals'].forEach(function(k){ st[k] = seed[k]; });
+    return st;
+  }
+  var seedClients = {}, seedDevices = {};
+  seed.clients.forEach(function(c){ seedClients[c.id] = c; });
+  seed.devices.forEach(function(d){ seedDevices[d.id] = d; });
+  st.clients.forEach(function(c){
+    var sc = seedClients[c.id]; if(!sc) return;
+    ['inn','kpp','contact','phone','email','address'].forEach(function(f){
+      if(!String(c[f]||'').trim() && String(sc[f]||'').trim()) c[f] = sc[f];
+    });
+  });
+  st.devices.forEach(function(d){
+    var sd = seedDevices[d.id]; if(!sd) return;
+    ['defYear','defectIntake','actualDefect','recommendations','model','serial'].forEach(function(f){
+      if(!String(d[f]||'').trim() && String(sd[f]||'').trim()) d[f] = sd[f];
+    });
+    if(!d.diameter && sd.diameter) d.diameter = sd.diameter;
+    d.comment = mergeSeedComment(d.comment, sd.comment);
+  });
+  return st;
+}
 function loadState(){
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
     if(raw){
       var parsed = JSON.parse(raw);
-      if(parsed && parsed.settings && Array.isArray(parsed.devices) && Array.isArray(parsed.clients)) return normalizeState(parsed);
+      if(parsed && parsed.settings && Array.isArray(parsed.devices) && Array.isArray(parsed.clients)){
+        var st = normalizeState(parsed);
+        if(!st.settings.excelFillRev){
+          var seed = normalizeState(createSeed());
+          applyExcelSeedFill(st, seed);
+          st.settings.excelFillRev = 1;
+          st = normalizeState(st);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch(e){}
+        }
+        return st;
+      }
     }
   } catch(e){ storageOK = false; }
-  return normalizeState(createSeed());
+  var fresh = normalizeState(createSeed());
+  fresh.settings.excelFillRev = 1;
+  return fresh;
 }
 function saveState(){
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
@@ -5942,7 +6207,7 @@ function saveState(){
 }
 function emptyState(){
   var s = state.settings;
-  return normalizeState({settings:{company:s.company, inn:s.inn, kpp:s.kpp, ogrn:s.ogrn, address:s.address, phone:s.phone, email:s.email, bankName:s.bankName, bik:s.bik, corrAccount:s.corrAccount, account:s.account, director:s.director, accountant:s.accountant, receiver:s.receiver, diagnosisDays:s.diagnosisDays, demoHidden:true}, clients:[], employees:[], intakes:[], devices:[], works:[], tasks:[], proposals:[]});
+  return normalizeState({settings:{company:s.company, inn:s.inn, kpp:s.kpp, ogrn:s.ogrn, address:s.address, phone:s.phone, email:s.email, bankName:s.bankName, bik:s.bik, corrAccount:s.corrAccount, account:s.account, director:s.director, accountant:s.accountant, receiver:s.receiver, diagnosisDays:s.diagnosisDays, demoHidden:true, excelFillRev:1}, clients:[], employees:[], intakes:[], devices:[], works:[], tasks:[], proposals:[]});
 }
 function hasDemo(){
   return ['clients','employees','intakes','devices','works','tasks','proposals'].some(function(k){ return state[k].some(function(x){ return x.demo; }); });
@@ -5967,7 +6232,19 @@ function rememberClient(fields){
   ['kpp','contact','phone','email','address'].forEach(function(k){
     if(fields[k] !== undefined && String(fields[k]).trim() !== '') c[k] = String(fields[k]).trim();
   });
+  syncClientData(c);
   return c;
+}
+function syncClientData(c){
+  if(!c) return;
+  state.intakes.forEach(function(it){
+    if(it.clientId === c.id){
+      it.contact = c.contact || '';
+      it.phone = c.phone || '';
+      it.email = c.email || '';
+      it.inn = c.inn || '';
+    }
+  });
 }
 function clientName(id){ var c = findClient(id); return c ? c.name : 'Заказчик не указан'; }
 function employeeName(id){ var e = findEmployee(id); return e ? e.name : 'Сотрудник не указан'; }
@@ -6014,14 +6291,14 @@ function nextDocNumber(prefix, list, field){
 function deviceById(id){ return findDevice(id); }
 function workDeviceLabel(w){ var d = w.deviceId ? findDevice(w.deviceId) : null; return d ? (deviceLabel(d)+' (КВ '+((deviceIntake(d)||{}).number||'')+')') : ''; }
 const ui = {
-  view:'overview', equipSearch:'', equipStatus:'all', equipLocation:'all', equipOverdueOnly:false,
+  view:'overview', equipSearch:'', equipStatus:'all', equipLocation:'all', equipOverdueOnly:false, equipMode:'registry',
   empTab:'team', taskFilterEmp:'all', taskTab:'open',
   reportMonth:currentMonthStr(), reportFilters:null, reportInitMonth:'',
   propSearch:'', propStatus:'all'
 };
 const META = {
   overview:{title:'Обзор', sub:'Сроки диагностики, загрузка сотрудников и новые поступления', quick:'intake', quickLabel:'Новый приём'},
-  equipment:{title:'Оборудование', sub:'Реестр принятых приборов: дефекты, диагностика, документы', quick:'intake', quickLabel:'Новый приём'},
+  equipment:{title:'Заказчики', sub:'Список заказчиков с их оборудованием, квитанциями и состоянием приборов', quick:'intake', quickLabel:'Новый приём'},
   employees:{title:'Сотрудники', sub:'Задачи, выполненные работы и отчёт за месяц', quick:'task', quickLabel:'Новая задача'},
   proposals:{title:'Коммерческие предложения', sub:'КП на бланке организации', quick:'proposal', quickLabel:'Новое КП'},
   settings:{title:'Настройки', sub:'Реквизиты для документов, срок диагностики и резервные копии', quick:'', quickLabel:''}
@@ -6038,7 +6315,7 @@ function renderNav(){
   var ot = overdueTasks().length;
   var items = [
     {id:'overview', label:'Обзор', icon:'overview'},
-    {id:'equipment', label:'Оборудование', icon:'equipment', badge:od || activeDevices().length, alert:od>0, title:od ? 'Просрочена диагностика: '+od : 'Позиций в работе: '+activeDevices().length},
+    {id:'equipment', label:'Заказчики', icon:'users', badge:state.clients.length, alert:od>0, title:od ? 'Просрочена диагностика: '+od : 'Заказчиков: '+state.clients.length},
     {id:'employees', label:'Сотрудники', icon:'users', badge:openTasks().length, alert:ot>0, title:ot ? 'Просрочено задач: '+ot : ''},
     {id:'proposals', label:'КП', icon:'proposals', badge:state.proposals.length},
     {id:'settings', label:'Настройки', icon:'settings'}
@@ -6109,7 +6386,7 @@ function viewOverview(){
     return '<div class="alert-row"><div class="a-ico">'+icon('alert')+'</div><div class="a-main"><strong>'+esc(deviceLabel(d))+(d.qty>1?' · '+d.qty+' шт.':'')+'</strong><span>'+esc(clientName(d.clientId))+' · '+(it?'Квитанция '+esc(it.number):'')+' · срок был '+esc(fmtDateDot(d.diagnosticDue))+' · дефект: '+esc(d.defectIntake||'—')+'</span></div><span class="a-days">'+days+' '+plural(days,'день','дня','дней')+'</span><button class="btn btn-ghost btn-sm" data-action="edit-device" data-id="'+esc(d.id)+'">Открыть</button></div>';
   }).join('')+'</div></div></section>' : '';
   var officeDevs = devicesInLocation('office'), flowDevs = devicesInLocation('flow');
-  var locBlock = '<section class="card" style="margin-bottom:15px"><div class="card-head"><div><span class="eyebrow">Размещение</span><h2>Где находятся приборы</h2></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="link-btn" data-action="print-location-report">'+icon('printer')+'Печать отчёта</button><button class="link-btn" data-nav="equipment">Реестр'+icon('arrow')+'</button></div></div><div class="card-body"><div class="report-summary" style="margin-bottom:0"><span class="rep-chip"><span class="flag flag-loc-office">В офисе</span><strong>'+officeDevs.length+' '+plural(officeDevs.length,'позиция','позиции','позиций')+' · '+esc(qtyLabel(sumQty(officeDevs)))+'</strong></span><span class="rep-chip"><span class="flag flag-loc-flow">На проливной</span><strong>'+flowDevs.length+' '+plural(flowDevs.length,'позиция','позиции','позиций')+' · '+esc(qtyLabel(sumQty(flowDevs)))+'</strong></span></div></div></section>';
+  var locBlock = '<section class="card" style="margin-bottom:15px"><div class="card-head"><div><span class="eyebrow">Размещение</span><h2>Где находятся приборы</h2></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="link-btn" data-action="print-location-report">'+icon('printer')+'Печать отчёта</button><button class="link-btn" data-nav="equipment">Заказчики'+icon('arrow')+'</button></div></div><div class="card-body"><div class="report-summary" style="margin-bottom:0"><span class="rep-chip"><span class="flag flag-loc-office">В офисе</span><strong>'+officeDevs.length+' '+plural(officeDevs.length,'позиция','позиции','позиций')+' · '+esc(qtyLabel(sumQty(officeDevs)))+'</strong></span><span class="rep-chip"><span class="flag flag-loc-flow">На проливной</span><strong>'+flowDevs.length+' '+plural(flowDevs.length,'позиция','позиции','позиций')+' · '+esc(qtyLabel(sumQty(flowDevs)))+'</strong></span></div></div></section>';
   return demoBanner()+
   '<section class="kpi-grid" aria-label="Ключевые показатели">'+
     '<article class="kpi dark"><div class="kpi-label">Позиций в работе</div><div class="kpi-value">'+active.length+'</div><div class="kpi-foot"><span>'+esc(qtyLabel(activeQty))+' в ремонте и диагностике</span></div></article>'+
@@ -6124,7 +6401,7 @@ function viewOverview(){
     '<section class="card"><div class="card-head"><div><span class="eyebrow">Приёмка</span><h2>Последние поступления</h2></div><button class="link-btn" data-nav="equipment">Реестр'+icon('arrow')+'</button></div><div class="card-body">'+(intakes.length ? intakes.map(function(it){ var count = state.devices.filter(function(d){ return d.intakeId===it.id; }).length; return '<div class="mini-row" data-action="open-doc" data-doc="receipt" data-id="'+esc(it.id)+'" role="button" tabindex="0"><div style="min-width:0"><div class="mini-title">'+esc(it.number)+' · '+esc(clientName(it.clientId))+'</div><div class="mini-sub">'+esc(fmtDateFull(it.date))+' · '+count+' '+plural(count,'позиция','позиции','позиций')+'</div></div><span class="mini-sub" style="text-align:right">'+esc((it.contact||'').split(' ').slice(0,2).join(' '))+'</span><span class="mini-val">'+esc(qtyLabel(sumQty(state.devices.filter(function(d){ return d.intakeId===it.id; }))))+'</span></div>'; }).join('') : emptyBlock('receipt','Приёмок пока нет','Оформите первый приём оборудования — квитанция сформируется автоматически.','<button class="btn btn-primary btn-sm" data-action="add-intake">'+icon('plus')+'Новый приём</button>'))+'</div></section>'+
   '</div>'+
   '<div class="grid-2 even">'+
-    '<section class="card"><div class="card-head"><div><span class="eyebrow">'+(mWorks.length ? 'Выполнено за месяц' : 'Журнал работ')+'</span><h2>Работы сотрудников — '+esc(monthLabel(month))+'</h2></div><button class="link-btn" data-action="goto-report">Отчёт за месяц'+icon('arrow')+'</button></div><div class="card-body">'+(empTotals.length ? empTotals.map(function(x){ return '<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center;padding:6px 0"><span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(x.name)+'</span><div style="height:8px;border-radius:4px;background:#e9f0f1;overflow:hidden"><div style="height:100%;border-radius:4px;background:#4f8ea3;width:'+Math.max(3,Math.round(x.qty/maxEmp*100))+'%"></div></div><span style="font-family:var(--display);font-size:13px;font-weight:600;text-align:right;white-space:nowrap">'+nf(x.qty)+' шт.</span></div>'; }).join('') : emptyBlock('tool','Работ за месяц пока нет','Выполненные работы добавляются в карточках оборудования — отчёт сотрудников строится из них автоматически.','<button class="btn btn-ghost btn-sm" data-nav="equipment">Перейти к оборудованию</button>'))+'</div></section>'+
+    '<section class="card"><div class="card-head"><div><span class="eyebrow">'+(mWorks.length ? 'Выполнено за месяц' : 'Журнал работ')+'</span><h2>Работы сотрудников — '+esc(monthLabel(month))+'</h2></div><button class="link-btn" data-action="goto-report">Отчёт за месяц'+icon('arrow')+'</button></div><div class="card-body">'+(empTotals.length ? empTotals.map(function(x){ return '<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center;padding:6px 0"><span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(x.name)+'</span><div style="height:8px;border-radius:4px;background:#e9f0f1;overflow:hidden"><div style="height:100%;border-radius:4px;background:#4f8ea3;width:'+Math.max(3,Math.round(x.qty/maxEmp*100))+'%"></div></div><span style="font-family:var(--display);font-size:13px;font-weight:600;text-align:right;white-space:nowrap">'+nf(x.qty)+' шт.</span></div>'; }).join('') : emptyBlock('tool','Работ за месяц пока нет','Выполненные работы добавляются в карточках оборудования — отчёт сотрудников строится из них автоматически.','<button class="btn btn-ghost btn-sm" data-nav="equipment">Перейти к заказчикам</button>'))+'</div></section>'+
     '<section class="card"><div class="card-head"><div><span class="eyebrow">Документы</span><h2>Последние коммерческие предложения</h2></div><button class="link-btn" data-nav="proposals">Все КП'+icon('arrow')+'</button></div><div class="card-body">'+(props.length ? props.map(function(p){ var t = propTotals(p); return '<div class="mini-row" data-action="open-doc" data-doc="kp" data-id="'+esc(p.id)+'" role="button" tabindex="0"><div style="min-width:0"><div class="mini-title">'+esc(p.number)+' · '+esc(p.buyerName)+'</div><div class="mini-sub">'+esc(fmtDate(p.date))+' · '+p.items.length+' '+plural(p.items.length,'позиция','позиции','позиций')+'</div></div>'+propStatusBadge(p.status)+'<span class="mini-val">'+esc(moneyShort(t.total))+'</span></div>'; }).join('') : emptyBlock('proposals','Коммерческих предложений нет','Сформируйте коммерческое предложение на бланке организации.','<button class="btn btn-ghost btn-sm" data-action="add-proposal">'+icon('plus')+'Новое КП</button>'))+'</div></section>'+
   '</div>';
 }
@@ -6137,43 +6414,308 @@ function equipMatches(d, q){
 }
 function viewEquipment(){
   var q = ui.equipSearch.trim().toLowerCase();
+  var allDevs = {};
+  state.devices.forEach(function(d){ (allDevs[d.clientId] = allDevs[d.clientId] || []).push(d); });
+  var clients = state.clients.filter(function(c){
+    if(!q) return true;
+    var devs = allDevs[c.id] || [];
+    var hay = [c.name, c.inn, c.kpp, c.contact, c.phone, c.email, c.address].concat(devs.map(function(d){
+      var it = deviceIntake(d);
+      return [d.name, d.model, d.serial, d.defectIntake, d.actualDefect, it?it.number:'', d.defYear].join(' ');
+    })).join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }).sort(function(a,b){
+    var ao = (allDevs[a.id]||[]).some(isDiagOverdue) ? 0 : 1, bo = (allDevs[b.id]||[]).some(isDiagOverdue) ? 0 : 1;
+    if(ao !== bo) return ao - bo;
+    return a.name.localeCompare(b.name,'ru');
+  });
+  var cards = clients.map(function(c){
+    var devs = allDevs[c.id] || [];
+    var active = devs.filter(function(d){ return d.status !== 'issued'; });
+    var over = devs.filter(isDiagOverdue).length;
+    var office = devs.filter(function(d){ return (d.location || 'office') === 'office'; }).length;
+    var flow = devs.length - office;
+    var ints = clientIntakes(c.id);
+    var receipt = ints.length ? (ints.length === 1 ? 'Квитанция <strong>'+esc(ints[0].number)+'</strong> от '+esc(fmtDateDot(ints[0].date)) : 'Квитанции: '+ints.map(function(it){ return esc(it.number); }).join(', ')) : 'Квитанции нет';
+    var statusCounts = DEVICE_STATUS_ORDER.map(function(st){
+      var n = devs.filter(function(d){ return d.status === st; }).length;
+      return n ? '<span class="cc-st">'+deviceStatusBadge(st)+' <b>'+n+'</b></span>' : '';
+    }).filter(Boolean).join('');
+    var contacts = clientContactsLine(c);
+    return '<article class="card client-card" data-action="open-client" data-id="'+esc(c.id)+'" tabindex="0" role="button" aria-label="Открыть карточку заказчика '+esc(c.name)+'">'+
+      '<div class="cc-top"><div style="min-width:0"><div class="cc-name">'+esc(c.name)+'</div>'+(contacts?'<div class="cell-sub">'+esc(contacts)+'</div>':'<div class="cell-sub">контакты и реквизиты не заполнены</div>')+'</div>'+
+      '<span class="cc-count">'+devs.length+' '+pluralWord(devs.length,['прибор','прибора','приборов'])+'</span></div>'+
+      (devs.length ? '<div class="cc-sum"><span class="flag">Всего: '+devs.length+' · '+fmtQty(sumQty(devs))+' шт.</span><span class="flag">В работе: '+active.length+'</span><span class="flag flag-loc-office">В офисе: '+office+'</span><span class="flag flag-loc-flow">На проливной: '+flow+'</span>'+(over?'<span class="flag" style="background:#fbe7e5;color:#9b3229">'+icon('alert')+'Просрочено: '+over+'</span>':'')+'</div>' : '<div class="cc-sum"><span class="flag flag-no">Оборудования пока нет</span></div>')+
+      (statusCounts?'<div class="cc-statuses">'+statusCounts+'</div>':'')+
+      '<div class="cc-foot"><span class="cc-receipt">'+receipt+'</span><button type="button" class="btn btn-ghost btn-sm" data-action="open-client" data-id="'+esc(c.id)+'">'+icon('users')+'Открыть карточку</button></div>'+
+    '</article>';
+  }).join('');
+  var devCount = clients.reduce(function(acc,c){ return acc + (allDevs[c.id] || []).length; }, 0);
+  var countLabel = 'Заказчиков: '+clients.length+' · Приборов: '+devCount;
+  var toolbar = '<div class="toolbar"><div class="search-box">'+icon('search')+'<input id="equipSearch" data-search="equipment" type="search" placeholder="Поиск: заказчик, ИНН, телефон, оборудование, квитанция" value="'+esc(ui.equipSearch)+'" aria-label="Поиск по заказчикам"></div><span class="toolbar-count">'+esc(countLabel)+'</span></div>';
+  if(!state.clients.length) return toolbar + '<section class="card registry-card">'+emptyBlock('users','Заказчиков пока нет','Оформите первый приём оборудования — заказчик появится в списке автоматически.','<button class="btn btn-primary btn-sm" data-action="add-intake">'+icon('plus')+'Новый приём</button>')+'</section>';
+  if(!clients.length) return toolbar + '<section class="card registry-card">'+emptyBlock('search','Заказчики не найдены','Измените запрос или очистите поиск.','<button class="btn btn-ghost btn-sm" data-action="reset-equip-filter">Сбросить поиск</button>')+'</section>';
+  return toolbar + '<div class="client-cards">'+cards+'</div>';
+}function clientDevices(clientId){
+  return state.devices.filter(function(d){ return d.clientId === clientId; }).sort(function(a,b){
+    var ai = (deviceIntake(a)||{}).number || '', bi = (deviceIntake(b)||{}).number || '';
+    if(ai !== bi) return ai < bi ? 1 : -1;
+    return String(b.receivedAt).localeCompare(String(a.receivedAt));
+  });
+}
+function clientIntakes(clientId){
+  return state.intakes.filter(function(it){ return it.clientId === clientId; }).sort(function(a,b){
+    return String(b.date).localeCompare(String(a.date)) || String(b.number).localeCompare(String(a.number));
+  });
+}
+function deviceWorksText(d){
+  var ops = state.works.filter(function(w){ return w.deviceId === d.id; }).map(function(w){
+    return w.operation + (num(w.qty) !== num(d.qty) ? ' ('+fmtQty(w.qty)+' шт.)' : '');
+  });
+  var out = uniqueList(ops.filter(Boolean));
+  var rec = String(d.recommendations||'').trim();
+  if(rec && out.indexOf(rec) < 0) out.push(rec);
+  return out.join('; ');
+}
+function clientContactsLine(c){
+  if(!c) return '';
+  var parts = [];
+  if(c.phone) parts.push('тел.: '+c.phone);
+  if(c.email) parts.push('e-mail: '+c.email);
+  if(c.inn) parts.push('ИНН '+c.inn);
+  if(c.kpp) parts.push('КПП '+c.kpp);
+  if(c.address) parts.push(c.address);
+  return parts.join(' · ');
+}
+function clientWindowRows(devs){
+  return devs.map(function(d){
+    var it = deviceIntake(d), over = isDiagOverdue(d);
+    var yearCell = d.defYear ? esc(d.defYear) : '<span style="color:#93a1a4">—</span>';
+    var works = deviceWorksText(d);
+    var flags = '<span class="flag '+(d.passportOriginal?'flag-yes':'flag-no')+'">Паспорт: '+(d.passportOriginal?'да':'нет')+'</span><span class="flag '+(d.warranty?'flag-warn':'flag-no')+'">'+(d.warranty?'Гарантия':'Без гарантии')+'</span>';
+    return '<tr class="'+(over?'row-overdue':'')+'" data-action="open-client" data-id="'+esc(d.clientId)+'" data-device-id="'+esc(d.id)+'" tabindex="0" title="Открыть карточку заказчика">'+
+      '<td><span class="cell-strong">'+esc(d.name)+'</span>'+(d.model?'<span class="cell-sub">модель: '+esc(d.model)+'</span>':'')+(d.diameter?'<span class="cell-sub">'+esc(d.diameter)+'</span>':'')+'</td>'+
+      '<td><span class="cell-strong">'+esc(d.serial||'—')+'</span><span class="cell-sub">деф./год вып.: '+yearCell+'</span></td>'+
+      '<td><span class="cell-strong">'+nf(d.qty)+' шт.</span></td>'+
+      '<td>'+locationFlag(d)+'</td>'+
+      '<td><span class="cell-wrap" title="'+esc(d.defectIntake)+'">'+esc(d.defectIntake||'—')+'</span></td>'+
+      '<td><span class="cell-wrap" title="'+esc(d.actualDefect||'')+'">'+(d.actualDefect ? esc(d.actualDefect) : '<span style="color:#93a1a4">не определён</span>')+'</span></td>'+
+      '<td><span class="cell-wrap" title="'+esc(works)+'">'+(works ? esc(works) : '—')+'</span></td>'+
+      '<td>'+deviceStatusBadge(d.status)+'<span class="cell-sub">'+(d.diagnosedAt?'диагностика '+esc(fmtDateDot(d.diagnosedAt)):'срок '+esc(fmtDateDot(d.diagnosticDue)))+'</span></td>'+
+      '<td>'+(it?'<span class="cell-strong">'+esc(it.number)+'</span><span class="cell-sub">'+esc(fmtDateDot(d.receivedAt))+'</span>':'—')+'</td>'+
+      '<td><div style="display:flex;flex-direction:column;gap:3px;align-items:flex-start">'+flags+'</div></td>'+
+      '<td><div class="reg-actions"><button class="icon-btn" data-action="open-doc" data-doc="receipt" data-id="'+esc(d.intakeId)+'" title="Квитанция приёма-передачи" aria-label="Квитанция по прибору '+esc(d.name)+'">'+icon('receipt')+'</button><button class="icon-btn" data-action="open-doc" data-doc="act" data-id="'+esc(d.id)+'" title="Акт технического состояния" aria-label="Акт по прибору '+esc(d.name)+'">'+icon('act')+'</button><button class="icon-btn" data-action="edit-device" data-id="'+esc(d.id)+'" title="Карточка прибора" aria-label="Открыть карточку прибора '+esc(d.name)+'">'+icon('edit')+'</button></div></td></tr>';
+  }).join('');
+}
+function deviceWorksLines(d){
+  var ws = state.works.filter(function(w){ return w.deviceId === d.id; }).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  if(!ws.length) return '';
+  return ws.map(function(w){
+    return esc(fmtDateDot(w.date))+' — '+esc(employeeName(w.employeeId))+' — '+esc(w.operation)+' — '+fmtQty(w.qty)+' шт.';
+  }).join('<br>');
+}
+function clientDeviceBlock(d){
+  var it = deviceIntake(d), over = isDiagOverdue(d), od = diagOverdueDays(d);
+  var emp = d.diagnosedBy ? findEmployee(d.diagnosedBy) : null;
+  var worksLines = deviceWorksLines(d);
+  var shortSub = [d.model?'модель: '+d.model:'', d.serial?'зав. № '+d.serial:'', d.defYear?'деф./год вып.: '+d.defYear:'', 'кол-во: '+nf(d.qty)+' шт.'].filter(Boolean).map(esc).join(' · ');
+  var dueShort = over ? '<span class="due-overdue">'+icon('alert')+'Просрочено на '+od+' '+plural(od,'день','дня','дней')+'</span>' : (d.diagnosedAt ? '<span class="cdb-done">Диагностика '+esc(fmtDateDot(d.diagnosedAt))+'</span>' : '<span class="due-ok">до '+esc(fmtDateDot(d.diagnosticDue))+'</span>');
+  var flags = '<span class="flag '+(d.passportOriginal?'flag-yes':'flag-no')+'">Оригинал паспорта: '+(d.passportOriginal?'да':'нет')+'</span>'+
+    '<span class="flag '+(d.warranty?'flag-warn':'flag-no')+'">Гарантия: '+(d.warranty?'да':'нет')+'</span>';
+  return '<div class="acc-item'+(over?' overdue':'')+'" data-acc="'+esc(d.id)+'">'+
+    '<div class="acc-head" data-action="toggle-acc" data-id="'+esc(d.id)+'" role="button" tabindex="0" aria-expanded="false">'+
+      '<div class="acc-sum">'+
+        '<div class="acc-col"><span>Оборудование</span><strong>'+esc(d.name)+'</strong><small>'+(shortSub||'—')+'</small></div>'+
+        '<div class="acc-col"><span>Расположение</span>'+locationFlag(d)+'</div>'+
+        '<div class="acc-col"><span>Статус</span>'+deviceStatusBadge(d.status)+'</div>'+
+        '<div class="acc-col"><span>Диагностика / срок</span>'+dueShort+'</div>'+
+      '</div>'+
+      '<span class="acc-chev" aria-hidden="true">'+icon('arrow')+'</span>'+
+    '</div>'+
+    '<div class="acc-body" hidden>'+
+      '<div class="cdb-flags">'+flags+(over?'<span class="flag" style="background:#fbe7e5;color:#9b3229">'+icon('alert')+'Просрочена диагностика на '+od+' '+plural(od,'день','дня','дней')+'</span>':'')+'</div>'+
+      '<div class="cdb-grid">'+
+        '<div class="cdb-item"><span>Квитанция / дата приёма</span><strong>'+(it?esc(it.number)+' от '+esc(fmtDateDot(it.date)):'—')+'<br>принят '+esc(fmtDateDot(d.receivedAt))+'</strong></div>'+
+        '<div class="cdb-item"><span>Срок диагностики</span><strong>'+esc(fmtDateDot(d.diagnosticDue))+(over?' · просрочена на '+od+' '+plural(od,'день','дня','дней'):'')+'</strong></div>'+
+        '<div class="cdb-item"><span>Сотрудник / дата диагностики</span><strong>'+(emp?esc(emp.name+(emp.position?' — '+emp.position:'')):'—')+(d.diagnosedAt?' · '+esc(fmtDateDot(d.diagnosedAt)):'')+'</strong></div>'+
+        '<div class="cdb-item wide"><span>Заявленная неисправность</span><strong>'+esc(d.defectIntake||'—')+'</strong></div>'+
+        '<div class="cdb-item wide"><span>Фактический дефект (причина)</span><strong>'+(d.actualDefect?esc(d.actualDefect):'—')+'</strong></div>'+
+        '<div class="cdb-item"><span>Заключение</span><strong>'+esc(d.conclusion||'—')+'</strong></div>'+
+        '<div class="cdb-item"><span>Рекомендации</span><strong>'+esc(d.recommendations||'—')+'</strong></div>'+
+        '<div class="cdb-item"><span>Комментарий по гарантии</span><strong>'+esc(d.warrantyComment||'—')+'</strong></div>'+
+        '<div class="cdb-item wide"><span>Выполненные работы</span><strong>'+(worksLines||'—')+'</strong></div>'+
+        '<div class="cdb-item wide"><span>Дополнительный комментарий</span><strong>'+(d.comment?esc(d.comment):'—')+'</strong></div>'+
+      '</div>'+
+      '<div class="acc-actions">'+
+        '<button type="button" class="btn btn-primary btn-sm" data-action="open-doc" data-doc="receipt" data-id="'+esc(d.intakeId)+'">'+icon('printer')+'Напечатать квитанцию'+(it?' '+esc(it.number):'')+'</button>'+
+        '<button type="button" class="btn btn-ghost btn-sm" data-action="open-doc" data-doc="act" data-id="'+esc(d.id)+'">'+icon('act')+'Акт технического состояния</button>'+
+        '<button type="button" class="btn btn-ghost btn-sm" data-action="edit-device" data-id="'+esc(d.id)+'">'+icon('edit')+'Карточка прибора</button>'+
+      '</div>'+
+    '</div></div>';
+}function clientWindowBody(cid){
+  var c = findClient(cid); if(!c) return '';
+  var devs = clientDevices(cid), intakes = clientIntakes(cid);
+  var active = devs.filter(function(d){ return d.status !== 'issued'; });
+  var overdue = devs.filter(isDiagOverdue);
+  var ready = devs.filter(function(d){ return d.status === 'ready'; });
+  var office = devs.filter(function(d){ return (d.location || 'office') === 'office'; });
+  var flow = devs.filter(function(d){ return (d.location || 'office') === 'flow'; });
+  var contacts = clientContactsLine(c);
+  var stats = '<div class="client-window-sum">'+
+    '<span class="flag">Всего приборов: '+devs.length+' · '+fmtQty(sumQty(devs))+' шт.</span>'+
+    '<span class="flag">В работе: '+active.length+'</span>'+
+    '<span class="flag flag-loc-office">В офисе: '+office.length+'</span>'+
+    '<span class="flag flag-loc-flow">На проливной: '+flow.length+'</span>'+
+    (ready.length ? '<span class="flag" style="background:#e6f4ea;color:#256b3a">Готово к выдаче: '+ready.length+'</span>' : '')+
+    (overdue.length ? '<span class="flag" style="background:#fbe7e5;color:#9b3229">'+icon('alert')+'Просрочено: '+overdue.length+'</span>' : '')+
+  '</div>';
+  var details = '<div class="form-block"><div class="form-block-title">Данные заказчика <small>общие для всех приборов и квитанций</small></div><div class="detail-grid">'+
+    '<div class="detail-item"><span>Название организации</span><strong>'+esc(c.name)+'</strong></div>'+
+    '<div class="detail-item"><span>ИНН</span><strong>'+esc(c.inn||'—')+'</strong></div>'+
+    '<div class="detail-item"><span>КПП</span><strong>'+esc(c.kpp||'—')+'</strong></div>'+
+    '<div class="detail-item"><span>Контактное лицо</span><strong>'+esc(c.contact||'—')+'</strong></div>'+
+    '<div class="detail-item"><span>Телефон</span><strong>'+esc(c.phone||'—')+'</strong></div>'+
+    '<div class="detail-item"><span>E-mail</span><strong>'+esc(c.email||'—')+'</strong></div>'+
+    '<div class="detail-item wide"><span>Адрес</span><strong>'+esc(c.address||'—')+'</strong></div>'+
+    (c.note?'<div class="detail-item wide"><span>Примечание</span><strong>'+esc(c.note)+'</strong></div>':'')+
+  '</div></div>';
+  var table = devs.length
+    ? '<div class="acc-list">'+devs.map(function(d){ return clientDeviceBlock(d); }).join('')+'</div>'
+    : '<p class="note-text" style="margin:0">У заказчика пока нет приборов. Нажмите «Добавить оборудование», чтобы создать первый прибор в его квитанции.</p>';
+  var intakeRows = intakes.map(function(it){
+    var cnt = state.devices.filter(function(d){ return d.intakeId === it.id; }).length;
+    return '<div class="mini-row" data-action="open-doc" data-doc="receipt" data-id="'+esc(it.id)+'" role="button" tabindex="0"><div style="min-width:0"><div class="mini-title">'+esc(it.number)+' от '+esc(fmtDateDot(it.date))+'</div><div class="mini-sub">'+cnt+' '+plural(cnt,'прибор','прибора','приборов')+' · '+fmtQty(sumQty(state.devices.filter(function(d){ return d.intakeId === it.id; })))+' шт.</div></div><span class="mini-sub">'+esc((it.contact||c.contact)||'контакт не указан')+'</span><button type="button" class="icon-btn" data-action="open-doc" data-doc="receipt" data-id="'+esc(it.id)+'" title="Открыть квитанцию" aria-label="Открыть квитанцию '+esc(it.number)+'">'+icon('receipt')+'</button></div>';
+  }).join('');
+  return '<div class="client-window">'+
+    '<div class="client-window-head"><div><div class="client-window-name">'+esc(c.name)+'</div>'+(contacts?'<span class="cell-sub">'+esc(contacts)+'</span>':'<span class="cell-sub">контакты и реквизиты не заполнены</span>')+stats+'</div>'+
+      '<button type="button" class="btn btn-ghost btn-sm" data-action="edit-client" data-id="'+esc(c.id)+'">'+icon('edit')+'Редактировать данные заказчика</button></div>'+
+    '<div class="form-block"><div class="form-block-title">Приборы заказчика <button type="button" class="btn btn-primary btn-sm" data-action="add-device-client" data-id="'+esc(c.id)+'">'+icon('plus')+'Добавить оборудование</button></div>'+table+'</div>'+
+    details+
+    '<div class="form-block"><div class="form-block-title">Квитанция заказчика <small>'+intakes.length+' '+plural(intakes.length,'документ','документа','документов')+' · включает все приборы заказчика</small></div>'+(intakeRows || '<p class="note-text" style="margin:0">Квитанций пока нет.</p>')+'</div>'+
+  '</div>';
+}
+function openAddDeviceToClientModal(clientId){
+  var c = findClient(clientId); if(!c) return;
+  var defDate = todayISO();
+  var diamOptions = '<option value="">Не расходомер / не указан</option>'+DIAMETERS.map(function(dd){ return '<option value="'+esc(dd)+'">'+esc(dd)+'</option>'; }).join('');
+  var body = '<div class="device-readonly-note">'+icon('plus')+'<span>Новый прибор будет добавлен в квитанцию заказчика «'+esc(c.name)+'». Данные заказчика и квитанция общие для всех его приборов.</span></div>'+
+    '<div class="form-block"><div class="form-block-title">Оборудование и приёмка</div><div class="form-grid">'+
+      '<label class="field span-2"><span>Оборудование *</span><input name="name" required list="addEqList" maxlength="160" autocomplete="off" placeholder="Например, Расходомер или ПРЭМ Ду20 кл.D"></label>'+
+      '<label class="field"><span>Модель</span><input name="model" maxlength="100" autocomplete="off"></label>'+
+      '<label class="field"><span>Заводской (серийный) №</span><input name="serial" maxlength="100" autocomplete="off"></label>'+
+      '<label class="field"><span>Деф./год выпуска</span><input name="defYear" maxlength="20" autocomplete="off" placeholder="год выпуска или дефект"></label>'+
+      '<label class="field"><span>Количество *</span><input name="qty" type="number" min="1" step="1" required value="1"></label>'+
+      '<label class="field"><span>Диаметр расходомера</span><select name="diameter">'+diamOptions+'</select><div class="form-hint">Заполняется для расходомеров</div></label>'+
+      '<label class="field"><span>Местоположение прибора</span><select name="location"><option value="office" selected>В офисе</option><option value="flow">На проливной</option></select></label>'+
+      '<label class="field"><span>Дата приёма *</span><input name="receivedAt" type="date" required value="'+defDate+'"></label>'+
+      '<label class="field"><span>Срок диагностики (план) *</span><input name="diagnosticDue" type="date" required value="'+addDays(state.settings.diagnosisDays)+'"></label>'+
+      '<label class="field span-2"><span>Дефект при приёмке *</span><textarea name="defectIntake" rows="2" required maxlength="500" placeholder="Что заявлено при приёме"></textarea></label>'+
+      '<label class="check-inline"><input type="checkbox" name="passportOriginal"><span>Оригинал паспорта</span></label>'+
+      '<label class="check-inline"><input type="checkbox" name="warranty"><span>Гарантия</span></label>'+
+    '</div>'+datalistHtml('addEqList', allEquipmentNames())+'</div>';
+  showFormModal({eyebrow:'Заказчик · '+c.name, title:'Добавить оборудование', size:'modal-lg', body:body, submitLabel:'Добавить оборудование', onSubmit:function(data){
+    var name = String(data.name||'').trim(); if(!name){ showToast('Укажите оборудование'); return false; }
+    var defect = String(data.defectIntake||'').trim(); if(!defect){ showToast('Опишите дефект при приёмке'); return false; }
+    var qty = Math.max(1, Math.round(num(data.qty,1)));
+    var diameter = String(data.diameter||'').trim();
+    if(isFlowmeterName(name)){
+      if(!diameter){ showToast('Выберите диаметр расходомера'); return false; }
+      if(/Ду\s*\d+/i.test(name)) name = name.replace(/Ду\s*\d+/i, diameter); else name = name + ' ' + diameter;
+    } else diameter = '';
+    var recDate = parseISO(data.receivedAt) ? data.receivedAt : todayISO();
+    var due = parseISO(data.diagnosticDue) ? data.diagnosticDue : addDays(state.settings.diagnosisDays, recDate);
+    var loc = LOCATION[data.location] ? data.location : 'office';
+    var it = state.intakes.find(function(x){ return x.clientId === c.id; }) || null;
+    if(!it){
+      it = {id:uid('i'), number:nextDocNumber('КВ', state.intakes, 'number'), date:recDate, clientId:c.id, contact:c.contact||'', phone:c.phone||'', email:c.email||'', inn:c.inn||'', diagnosticDue:due, acceptedBy:state.settings.receiver||'', comment:'', createdAt:new Date().toISOString(), demo:false};
+      state.intakes.push(it);
+    }
+    state.devices.push({id:uid('d'), intakeId:it.id, clientId:c.id, name:name, model:String(data.model||'').trim(), serial:String(data.serial||'').trim(), diameter:diameter, defYear:String(data.defYear||'').trim(), location:loc, qty:qty, defectIntake:defect, passportOriginal:!!data.passportOriginal, warranty:!!data.warranty, warrantyComment:'', comment:'', actualDefect:'', diagnosedBy:'', diagnosedAt:'', conclusion:'', recommendations:'', status:'accepted', diagnosticDue:due, receivedAt:recDate, createdAt:new Date().toISOString(), diagnosticWorkId:'', demo:false});
+    ui.reportInitMonth = '';
+    saveState(); renderApp(); showToast('Оборудование добавлено в квитанцию '+it.number);
+    openClientModal(c.id); return true;
+  }});
+}
+function openClientModal(cid){
+  var c = findClient(cid); if(!c) return;
+  var footer = '<button type="button" class="btn btn-ghost foot-left" data-action="add-device-client" data-id="'+esc(c.id)+'">'+icon('plus')+'Добавить оборудование</button>'+
+    '<button type="button" class="btn btn-ghost" data-action="edit-client" data-id="'+esc(c.id)+'">'+icon('edit')+'Редактировать данные</button>'+
+    '<button type="button" class="btn btn-primary" data-action="close-modal">Закрыть</button>';
+  showInfoModal({eyebrow:'Карточка заказчика · все приборы и документы', title:c.name, size:'modal-xl', body:clientWindowBody(cid), footer:footer});
+}
+function openClientEditModal(cid){
+  var c = findClient(cid); if(!c) return;
+  var body = '<div class="device-readonly-note">'+icon('users')+'<span>Данные заказчика общие: название, ИНН, реквизиты и контакты сразу обновляются для всех его приборов и квитанций.</span></div>'+
+    '<div class="form-block"><div class="form-block-title">Данные заказчика</div><div class="form-grid">'+
+      '<label class="field span-2"><span>Название организации *</span><input name="orgName" required maxlength="180" autocomplete="off" value="'+esc(c.name)+'"></label>'+
+      '<label class="field"><span>ИНН</span><input name="inn" inputmode="numeric" maxlength="12" autocomplete="off" value="'+esc(c.inn)+'" placeholder="10 или 12 цифр"></label>'+
+      '<label class="field"><span>КПП</span><input name="kpp" maxlength="20" autocomplete="off" value="'+esc(c.kpp)+'"></label>'+
+      '<label class="field"><span>Контактное лицо</span><input name="contact" maxlength="140" autocomplete="off" value="'+esc(c.contact)+'"></label>'+
+      '<label class="field"><span>Телефон</span><input name="phone" type="tel" maxlength="45" autocomplete="off" value="'+esc(c.phone)+'"></label>'+
+      '<label class="field span-2"><span>E-mail</span><input name="email" type="email" maxlength="120" autocomplete="off" value="'+esc(c.email)+'"></label>'+
+      '<label class="field span-2"><span>Адрес</span><input name="address" maxlength="220" autocomplete="off" value="'+esc(c.address)+'"></label>'+
+      '<label class="field span-2"><span>Примечание</span><textarea name="note" rows="2" maxlength="500">'+esc(c.note)+'</textarea></label>'+
+    '</div></div>';
+  showFormModal({eyebrow:'Карточка заказчика', title:'Редактировать данные заказчика', size:'modal-lg', body:body, submitLabel:'Сохранить данные заказчика', onSubmit:function(data){
+    var orgName = String(data.orgName||'').trim(), inn = String(data.inn||'').trim(), contact = String(data.contact||'').trim(), phone = String(data.phone||'').trim(), email = String(data.email||'').trim();
+    if(!orgName){ showToast('Укажите название организации'); return false; }
+    if(inn && !/^[0-9]{10}$|^[0-9]{12}$/.test(inn)){ showToast('ИНН должен состоять из 10 или 12 цифр'); return false; }
+    c.name = orgName; c.inn = inn; c.kpp = String(data.kpp||'').trim(); c.contact = contact; c.phone = phone; c.email = email; c.address = String(data.address||'').trim(); c.note = String(data.note||'').trim();
+    syncClientData(c);
+    saveState(); renderApp(); showToast('Данные заказчика сохранены для всех его приборов и квитанций');
+    openClientModal(c.id); return true;
+  }});
+}
+function viewEquipmentByClients(){
+  var q = ui.equipSearch.trim().toLowerCase();
   var filtered = state.devices.filter(function(d){
     if(ui.equipStatus !== 'all' && d.status !== ui.equipStatus) return false;
     if(ui.equipLocation !== 'all' && (d.location || 'office') !== ui.equipLocation) return false;
     if(ui.equipOverdueOnly && !isDiagOverdue(d)) return false;
     return equipMatches(d, q);
-  }).sort(function(a,b){
-    var ao = isDiagOverdue(a) ? 0 : 1, bo = isDiagOverdue(b) ? 0 : 1;
-    if(ao !== bo) return ao - bo;
-    return String(b.receivedAt).localeCompare(String(a.receivedAt));
   });
-  var overdueCount = overdueDevices().length;
-  var statusOptions = '<option value="all">Все статусы</option>' + DEVICE_STATUS_ORDER.map(function(s){ return '<option value="'+s+'"'+(ui.equipStatus===s?' selected':'')+'>'+esc(DEVICE_STATUS[s].label)+'</option>'; }).join('');
-  var locationOptions = '<option value="all">Вся локация</option><option value="office"'+(ui.equipLocation==='office'?' selected':'')+'>В офисе</option><option value="flow"'+(ui.equipLocation==='flow'?' selected':'')+'>На проливной</option>';
-  var rows = filtered.map(function(d){
-    var it = deviceIntake(d), c = findClient(d.clientId), over = isDiagOverdue(d);
-    var flags = '<span class="flag '+(d.passportOriginal?'flag-yes':'flag-no')+'">Паспорт: '+(d.passportOriginal?'да':'нет')+'</span><span class="flag '+(d.warranty?'flag-warn':'flag-no')+'">'+(d.warranty?'Гарантия':'Без гарантии')+'</span>';
-    return '<tr class="'+(over?'row-overdue':'')+'" data-action="edit-device" data-id="'+esc(d.id)+'" tabindex="0">'+
-      '<td><span class="cell-strong">'+esc(it?it.number:'—')+'</span><span class="cell-sub">'+esc(fmtDateDot(d.receivedAt))+'</span></td>'+
-      '<td><span class="cell-strong cell-clip" title="'+esc(clientName(d.clientId))+'">'+esc(clientName(d.clientId))+'</span><span class="cell-sub">ИНН '+(c&&c.inn?esc(c.inn):'—')+'</span></td>'+
-      '<td><span class="cell-strong">'+esc(d.name)+'</span><span class="cell-sub">'+esc([d.model,d.serial,d.diameter].filter(Boolean).join(' · ')||'модель не указана')+' · <strong style="color:#3c535a">'+nf(d.qty)+' шт.</strong></span></td>'+
-      '<td>'+locationFlag(d)+'</td>'+
-      '<td><span class="cell-wrap" title="'+esc(d.defectIntake)+'">'+esc(d.defectIntake||'—')+'</span></td>'+
-      '<td><span class="cell-wrap" title="'+esc(d.actualDefect||'')+'">'+(d.actualDefect ? esc(d.actualDefect) : '<span style="color:#93a1a4">не определён</span>')+'</span></td>'+
-      '<td>'+deviceStatusBadge(d.status)+'</td>'+
-      '<td>'+deviceDueCell(d)+'</td>'+
-      '<td><div style="display:flex;flex-direction:column;gap:3px;align-items:flex-start">'+flags+'</div></td>'+
-      '<td><div class="reg-actions"><button class="icon-btn" data-action="open-doc" data-doc="receipt" data-id="'+esc(d.intakeId)+'" title="Квитанция приёма-передачи" aria-label="Квитанция приёма-передачи по прибору '+esc(d.name)+'">'+icon('receipt')+'</button><button class="icon-btn" data-action="open-doc" data-doc="act" data-id="'+esc(d.id)+'" title="Акт технического состояния" aria-label="Акт технического состояния прибора '+esc(d.name)+'">'+icon('act')+'</button><button class="icon-btn" data-action="edit-device" data-id="'+esc(d.id)+'" title="Карточка прибора и диагностика" aria-label="Изменить прибор '+esc(d.name)+'">'+icon('edit')+'</button><button class="icon-btn danger" data-action="delete-device" data-id="'+esc(d.id)+'" title="Удалить позицию" aria-label="Удалить прибор '+esc(d.name)+'">'+icon('trash')+'</button></div></td></tr>';
+  var groups = {};
+  filtered.forEach(function(d){
+    if(!groups[d.clientId]) groups[d.clientId] = [];
+    groups[d.clientId].push(d);
+  });
+  var clientIds = Object.keys(groups).sort(function(a,b){ return clientName(a).localeCompare(clientName(b),'ru'); });
+  var cards = clientIds.map(function(cid){
+    var c = findClient(cid);
+    var devs = groups[cid].sort(function(a,b){
+      var ai = (deviceIntake(a)||{}).number || '', bi = (deviceIntake(b)||{}).number || '';
+      if(ai !== bi) return ai < bi ? 1 : -1;
+      return String(b.receivedAt).localeCompare(String(a.receivedAt));
+    });
+    var rows = clientWindowRows(devs);
+    var contacts = [];
+    if(c && c.contact) contacts.push('контакт: '+esc(c.contact));
+    if(c && c.phone) contacts.push('тел.: '+esc(c.phone));
+    if(c && c.email) contacts.push(esc(c.email));
+    if(c && c.inn) contacts.push('ИНН '+esc(c.inn));
+    if(!contacts.length) contacts.push('контакты и реквизиты не заполнены');
+    var cInts = clientIntakes(cid);
+    var recLine = cInts.length === 1 ? 'Квитанция '+esc(cInts[0].number)+' от '+esc(fmtDateDot(cInts[0].date)) : (cInts.length ? 'Квитанции: '+cInts.map(function(it){ return esc(it.number); }).join(', ') : 'Квитанций нет');
+    var head = '<div class="client-dev-head" data-action="open-client" data-id="'+esc(cid)+'"><div><strong class="client-dev-name">'+esc(clientName(cid))+'</strong><span class="cell-sub">'+contacts.join(' · ')+'</span><span class="cell-sub">'+recLine+'</span></div><div class="client-dev-head-actions"><span class="toolbar-count">'+devs.length+' '+pluralWord(devs.length,['прибор','прибора','приборов'])+' · '+fmtQty(sumQty(devs))+' шт.</span><button type="button" class="btn btn-ghost btn-sm" data-action="open-client" data-id="'+esc(cid)+'">'+icon('users')+'Карточка заказчика</button></div></div>';
+    return '<section class="card client-dev-card" data-action="open-client" data-id="'+esc(cid)+'">'+head+
+      '<div class="table-scroll"><table class="reg-table"><thead><tr><th>Оборудование</th><th>Номер прибора / год</th><th>Кол-во</th><th>Расположение</th><th>Заявленная неисправность</th><th>Причина / факт. дефект</th><th>Выполненные работы</th><th>Статус</th><th>Квитанция / дата</th><th>Отметки</th><th style="text-align:right">Документы</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
   }).join('');
-  var table = filtered.length ? '<div class="table-scroll"><table class="reg-table"><thead><tr><th>Квитанция / дата</th><th>Заказчик</th><th>Оборудование</th><th>Расположение</th><th>Дефект при приёме</th><th>Фактический дефект</th><th>Статус</th><th>Диагностика / срок</th><th>Отметки</th><th style="text-align:right">Документы</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
-    : (state.devices.length ? emptyBlock('search','Оборудование не найдено','Измените запрос или снимите фильтры.','<button class="btn btn-ghost btn-sm" data-action="reset-equip-filter">Сбросить фильтры</button>') : emptyBlock('equipment','В реестре пока нет оборудования','Оформите первый приём: заполните организацию, контакты, прибор и дефект — квитанция сформируется сразу.','<button class="btn btn-primary btn-sm" data-action="add-intake">'+icon('plus')+'Новый приём</button>'));
-  return '<div class="toolbar"><div class="search-box">'+icon('search')+'<input id="equipSearch" data-search="equipment" type="search" placeholder="Поиск: заказчик, прибор, дефект, номер квитанции" value="'+esc(ui.equipSearch)+'" aria-label="Поиск по реестру оборудования"></div>'+
-    '<select id="equipStatus" class="select" aria-label="Фильтр по статусу">'+statusOptions+'</select>'+
-    '<select id="equipLocation" class="select" aria-label="Фильтр по расположению">'+locationOptions+'</select>'+
-    '<label class="check-label"><input type="checkbox" id="equipOverdueOnly"'+(ui.equipOverdueOnly?' checked':'')+'>Только просроченные диагностики'+(overdueCount?' ('+overdueCount+')':'')+'</label>'+
-    '<button class="btn btn-ghost btn-sm" data-action="print-location-report">'+icon('printer')+'Отчёт: офис / проливная</button>'+
-    '<span class="toolbar-count">Показано '+filtered.length+' из '+state.devices.length+' · '+esc(qtyLabel(sumQty(filtered)))+'</span></div>'+
-    '<section class="card registry-card">'+table+'</section>';
+  var countLabel = 'Клиентов: '+clientIds.length+' · Приборов: '+filtered.length;
+  var modeBar = '<div class="toolbar"><div class="seg" role="group" aria-label="Вид реестра"><button class="seg-btn'+(ui.equipMode==='registry'?' active':'')+'" data-action="equip-mode" data-mode="registry">'+icon('list')+'Реестр</button><button class="seg-btn'+(ui.equipMode==='byClient'?' active':'')+'" data-action="equip-mode" data-mode="byClient">'+icon('users')+'По клиентам</button></div><div class="search-box">'+icon('search')+'<input id="equipSearch" data-search="equipment" type="search" placeholder="Поиск: заказчик, прибор, дефект, номер квитанции" value="'+esc(ui.equipSearch)+'" aria-label="Поиск по реестру оборудования"></div>'+
+    '<select id="equipStatus" class="select" aria-label="Фильтр по статусу">'+statusOptionsSel()+'</select>'+
+    '<select id="equipLocation" class="select" aria-label="Фильтр по расположению">'+locationOptionsSel()+'</select>'+
+    '<label class="check-label"><input type="checkbox" id="equipOverdueOnly"'+(ui.equipOverdueOnly?' checked':'')+'>Только просроченные диагностики</label>'+
+    '<span class="toolbar-count">'+esc(countLabel)+'</span></div>';
+  if(!filtered.length){
+    return modeBar + '<section class="card registry-card">'+(state.devices.length ? emptyBlock('search','Оборудование не найдено','Измените запрос или снимите фильтры.','<button class="btn btn-ghost btn-sm" data-action="reset-equip-filter">Сбросить фильтры</button>') : emptyBlock('equipment','В реестре пока нет оборудования','Оформите первый приём: заполните организацию, контакты, прибор и дефект — квитанция сформируется сразу.','<button class="btn btn-primary btn-sm" data-action="add-intake">'+icon('plus')+'Новый приём</button>'))+'</section>';
+  }
+  return modeBar + '<div class="client-dev-list">'+cards+'</div>';
+}
+function statusOptionsSel(){
+  return '<option value="all">Все статусы</option>' + DEVICE_STATUS_ORDER.map(function(s){ return '<option value="'+s+'"'+(ui.equipStatus===s?' selected':'')+'>'+esc(DEVICE_STATUS[s].label)+'</option>'; }).join('');
+}
+function locationOptionsSel(){
+  return '<option value="all">Вся локация</option><option value="office"'+(ui.equipLocation==='office'?' selected':'')+'>В офисе</option><option value="flow"'+(ui.equipLocation==='flow'?' selected':'')+'>На проливной</option>';
 }
 function fmtQty(n){ n = num(n); return Number.isInteger(n) ? nf(n) : n.toLocaleString('ru-RU',{maximumFractionDigits:2}); }
 function uniqueList(arr){ var out = []; arr.forEach(function(x){ if(out.indexOf(x)<0) out.push(x); }); return out; }
@@ -6446,7 +6988,7 @@ function docSettingsOrg(){
   return {name:s.company, inn:s.inn, kpp:s.kpp, ogrn:s.ogrn, address:s.address, phone:s.phone, email:s.email};
 }
 function docFooter(note){
-  return '<div class="doc-footnote"><span>'+esc(state.settings.company)+' · CRM ремонта оборудования</span><span>'+esc(note||('Сформировано '+fmtDateDot(todayISO())))+'</span></div>';
+  return '<div class="doc-footnote"><span>'+esc(note||('Сформировано '+fmtDateDot(todayISO())))+'</span></div>';
 }
 function docSignatureBlock(rows){
   return '<div class="doc-signatures">'+rows.map(function(r){
@@ -6611,10 +7153,13 @@ function openDocPreview(type, id, extra){
   else if(type === 'kp' || type === 'invoice') doc = buildProposalDoc(id);
   if(!doc){ showToast('Не удалось сформировать документ: нет данных'); return; }
   document.getElementById('docRoot').innerHTML = '<div class="doc-overlay"><div class="doc-toolbar"><span class="doc-tb-title">'+esc(doc.title)+'</span><span class="doc-tb-sub">'+esc(doc.sub||'')+'</span><span class="tb-spacer"></span><button class="btn btn-primary" data-action="print-doc">'+icon('printer')+'Печать</button><button class="btn btn-ghost" data-action="close-doc">'+icon('x')+'Закрыть</button></div><div class="doc-viewport"><article class="doc-paper" id="docPaper">'+doc.html+'</article></div></div>';
+  window._docPrevTitle = document.title;
+  document.title = (doc.title || 'Документ');
   updateLock();
 }
 function closeDocPreview(){
   document.getElementById('docRoot').innerHTML = '';
+  if(window._docPrevTitle){ document.title = window._docPrevTitle; window._docPrevTitle = null; }
   updateLock();
 }
 function printDoc(){ try { window.print(); } catch(e){ showToast('Печать недоступна в этом окне'); } }
@@ -6719,8 +7264,62 @@ function toggleIntakeDiameter(row){
     }
   }
 }
-function openIntakeModal(){
-  var clientOptions = '<option value="__new">+ Новая организация</option>' + state.clients.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'; }).join('');
+function officeAddRowHtml(){
+  var diamOptions = '<option value="">Выберите диаметр</option>'+DIAMETERS.map(function(d){ return '<option value="'+esc(d)+'">'+esc(d)+'</option>'; }).join('');
+  return '<div class="eq-row" data-of-row>'+
+    '<div class="eq-row-top">'+
+      '<label class="field eq-name"><span>Оборудование *</span><input data-of="name" list="officeEqListAdd" required maxlength="160" autocomplete="off" placeholder="Например, Расходомер Ду 50"></label>'+
+      '<label class="field"><span>Модель</span><input data-of="model" maxlength="100" autocomplete="off" placeholder="Марка, тип"></label>'+
+      '<label class="field"><span>Серийный №</span><input data-of="serial" maxlength="100" autocomplete="off" placeholder="Заводской номер"></label>'+
+      '<label class="field"><span>Кол-во</span><input data-of="qty" type="number" min="1" step="1" value="1" required></label>'+
+      '<button type="button" class="icon-btn danger eq-remove" data-action="office-remove-row" aria-label="Удалить позицию оборудования">'+icon('trash')+'</button>'+
+    '</div>'+
+    '<div class="eq-diameter-line hidden" data-of-diameter><label class="field"><span>Диаметр расходомера *</span><select data-of="diameter">'+diamOptions+'</select></label></div>'+
+    '<div class="eq-row-bottom">'+
+      '<label class="field eq-defect"><span>Дефект при приёмке *</span><input data-of="defect" list="officeDefectListAdd" required maxlength="500" autocomplete="off" placeholder="Что заявлено клиентом"></label>'+
+      '<label class="check-inline"><input type="checkbox" data-of="passport"><span>Оригинал паспорта</span></label>'+
+      '<label class="check-inline"><input type="checkbox" data-of="warranty"><span>Гарантия</span></label>'+
+    '</div>'+
+  '</div>';
+}
+function toggleOfficeDiameter(row){
+  if(!row) return;
+  var nameEl = row.querySelector('[data-of="name"]');
+  var line = row.querySelector('[data-of-diameter]');
+  var sel = row.querySelector('[data-of="diameter"]');
+  if(!nameEl || !line || !sel) return;
+  var flow = isFlowmeterName(nameEl.value);
+  line.classList.toggle('hidden', !flow);
+  sel.required = flow;
+  if(!flow){ sel.value = ''; return; }
+  if(!sel.value){
+    var parsed = parseDiameter(nameEl.value);
+    if(parsed){
+      var exists = Array.prototype.some.call(sel.options, function(o){ return o.value === parsed; });
+      if(exists) sel.value = parsed;
+    }
+  }
+}
+function collectOfficeRows(){
+  var out = [];
+  var rows = document.querySelectorAll('[data-of-row]');
+  rows.forEach(function(row){
+    var rec = {
+      name: row.querySelector('[data-of="name"]') ? String(row.querySelector('[data-of="name"]').value||'').trim() : '',
+      model: row.querySelector('[data-of="model"]') ? String(row.querySelector('[data-of="model"]').value||'').trim() : '',
+      serial: row.querySelector('[data-of="serial"]') ? String(row.querySelector('[data-of="serial"]').value||'').trim() : '',
+      qty: row.querySelector('[data-of="qty"]') ? Math.max(1, Math.round(num(row.querySelector('[data-of="qty"]').value,1))) : 1,
+      diameter: row.querySelector('[data-of="diameter"]') ? String(row.querySelector('[data-of="diameter"]').value||'').trim() : '',
+      defect: row.querySelector('[data-of="defect"]') ? String(row.querySelector('[data-of="defect"]').value||'').trim() : '',
+      passport: row.querySelector('[data-of="passport"]') ? !!row.querySelector('[data-of="passport"]').checked : false,
+      warranty: row.querySelector('[data-of="warranty"]') ? !!row.querySelector('[data-of="warranty"]').checked : false
+    };
+    out.push(rec);
+  });
+  return out;
+}
+function openIntakeModal(presetClientId){
+  var clientOptions = '<option value="__new">+ Новая организация</option>' + state.clients.map(function(c){ return '<option value="'+esc(c.id)+'"'+(presetClientId===c.id?' selected':'')+'>'+esc(c.name)+'</option>'; }).join('');
   var body = '<div class="form-block"><div class="form-block-title">Заказчик <small>выберите организацию из базы или заполните вручную</small></div>'+
     '<div class="form-grid">'+
       '<label class="field"><span>Организация из базы</span><select id="intakeClient">'+clientOptions+'</select></label>'+
@@ -6777,8 +7376,16 @@ function openIntakeModal(){
       if(!client){ client = {id:uid('c'), name:orgName, inn:inn, kpp:'', contact:contact, phone:phone, email:email, address:'', note:'', demo:false}; state.clients.push(client); }
     }
     client.name = orgName; client.inn = inn; client.contact = contact; client.phone = phone; client.email = email; if(client.kpp === undefined) client.kpp = '';
-    var intake = {id:uid('i'), number:nextDocNumber('КВ', state.intakes, 'number'), date:date, clientId:client.id, contact:contact, phone:phone, email:email, inn:inn, diagnosticDue:due, acceptedBy:gv('intakeAccepted'), comment:gv('intakeComment'), createdAt:new Date().toISOString(), demo:false};
-    state.intakes.push(intake);
+    syncClientData(client);
+    var intake = state.intakes.find(function(x){ return x.clientId === client.id; }) || null;
+    if(intake){
+      var addComment = gv('intakeComment');
+      if(addComment && String(intake.comment||'').indexOf(addComment) < 0) intake.comment = (intake.comment ? intake.comment + '; ' : '') + addComment;
+      if(!intake.acceptedBy) intake.acceptedBy = gv('intakeAccepted');
+    } else {
+      intake = {id:uid('i'), number:nextDocNumber('КВ', state.intakes, 'number'), date:date, clientId:client.id, contact:contact, phone:phone, email:email, inn:inn, diagnosticDue:due, acceptedBy:gv('intakeAccepted'), comment:gv('intakeComment'), createdAt:new Date().toISOString(), demo:false};
+      state.intakes.push(intake);
+    }
     var now = new Date().toISOString();
     rows.forEach(function(r){
       state.devices.push({id:uid('d'), intakeId:intake.id, clientId:client.id, name:r.name, model:r.model, serial:r.serial, qty:r.qty, diameter:r.diameter, location:'office', defectIntake:r.defectIntake, passportOriginal:r.passportOriginal, warranty:r.warranty, warrantyComment:'', comment:'', actualDefect:'', diagnosedBy:'', diagnosedAt:'', conclusion:'', recommendations:'', status:'accepted', diagnosticDue:due, receivedAt:date, createdAt:now, diagnosticWorkId:'', demo:false});
@@ -6787,6 +7394,11 @@ function openIntakeModal(){
     openDocPreview('receipt', intake.id);
     return true;
   }});
+  if(presetClientId && findClient(presetClientId)){
+    var presetSel = document.getElementById('intakeClient');
+    if(presetSel) presetSel.value = presetClientId;
+    fillIntakeClient(presetClientId);
+  }
 }
 function fillIntakeClient(id){
   var c = id !== '__new' ? findClient(id) : null;
@@ -6852,6 +7464,7 @@ function openDeviceModal(id, mode){
   if(mode === 'view'){
     var vbody = tabs + deviceStatusLine(d, od) + deviceReadonlyBody(d);
     var vfooter = '<button type="button" class="btn btn-danger-ghost btn-sm foot-left" data-action="delete-device" data-id="'+esc(d.id)+'">'+icon('trash')+'Удалить позицию</button>'+
+      (c?'<button type="button" class="btn btn-ghost" data-action="open-client" data-id="'+esc(c.id)+'">'+icon('users')+'Карточка заказчика</button>':'')+
       '<button type="button" class="btn btn-ghost" data-action="open-doc" data-doc="receipt" data-id="'+esc(d.intakeId)+'">'+icon('receipt')+'Квитанция</button>'+
       '<button type="button" class="btn btn-ghost" data-action="open-doc" data-doc="act" data-id="'+esc(d.id)+'">'+icon('act')+'Акт</button>'+
       '<button type="button" class="btn btn-primary" data-action="close-modal">Закрыть</button>';
@@ -6929,13 +7542,13 @@ function openDeviceModal(id, mode){
   var locOptionsO = '<option value="office"'+(d.location!=='flow'?' selected':'')+'>В офисе</option><option value="flow"'+(d.location==='flow'?' selected':'')+'>На проливной</option>';
   var obody = tabs + deviceStatusLine(d, od)+
     '<div class="device-readonly-note">'+icon('users')+'<span>Изменения офиса: организация и контакты, данные прибора, отметки паспорт/гарантия, срок диагностики и местоположение. Результаты диагностики меняет сервис.</span></div>'+
-    '<div class="form-block"><div class="form-block-title">Заказчик (организация)</div><div class="form-grid">'+
+    '<div class="form-block"><div class="form-block-title">Заказчик (организация) <small>общие данные для всех приборов и квитанций заказчика</small></div><div class="form-grid">'+
       '<label class="field span-2"><span>Название организации *</span><input name="orgName" required maxlength="180" value="'+esc(c?c.name:'')+'"></label>'+
-      '<label class="field"><span>ИНН *</span><input name="inn" required inputmode="numeric" maxlength="12" value="'+esc((c&&c.inn)||(it?it.inn:'')||'')+'"></label>'+
+      '<label class="field"><span>ИНН</span><input name="inn" inputmode="numeric" maxlength="12" value="'+esc((c&&c.inn)||'')+'"></label>'+
       '<label class="field"><span>КПП</span><input name="kpp" maxlength="20" value="'+esc(c&&c.kpp?c.kpp:'')+'"></label>'+
-      '<label class="field"><span>Контактное лицо *</span><input name="contact" required maxlength="140" value="'+esc((it?it.contact:'')||(c?c.contact:'')||'')+'"></label>'+
-      '<label class="field"><span>Телефон *</span><input name="phone" required type="tel" maxlength="45" value="'+esc((it?it.phone:'')||(c?c.phone:'')||'')+'"></label>'+
-      '<label class="field span-2"><span>E-mail</span><input name="email" type="email" maxlength="120" value="'+esc((it?it.email:'')||(c?c.email:'')||'')+'"></label>'+
+      '<label class="field"><span>Контактное лицо</span><input name="contact" maxlength="140" value="'+esc((c?c.contact:'')||'')+'"></label>'+
+      '<label class="field"><span>Телефон</span><input name="phone" type="tel" maxlength="45" value="'+esc((c?c.phone:'')||'')+'"></label>'+
+      '<label class="field span-2"><span>E-mail</span><input name="email" type="email" maxlength="120" value="'+esc((c?c.email:'')||'')+'"></label>'+
     '</div></div>'+
     '<div class="form-block"><div class="form-block-title">Оборудование и приёмка</div><div class="form-grid">'+
       '<label class="field"><span>Оборудование *</span><input name="name" required maxlength="160" list="officeEqList" value="'+esc(d.name)+'"></label>'+
@@ -6950,13 +7563,16 @@ function openDeviceModal(id, mode){
       '<label class="check-inline"><input type="checkbox" name="passportOriginal"'+(d.passportOriginal?' checked':'')+'><span>Оригинал паспорта</span></label>'+
       '<label class="check-inline"><input type="checkbox" name="warranty"'+(d.warranty?' checked':'')+'><span>Гарантия</span></label>'+
       '<label class="field span-2"><span>Комментарий при приёме</span><textarea name="intakeComment" rows="2" maxlength="500">'+esc(it?it.comment:'')+'</textarea></label>'+
-    '</div>'+datalistHtml('officeEqList', allEquipmentNames())+'</div>';
+    '</div>'+datalistHtml('officeEqList', allEquipmentNames())+'</div>'+
+    '<div class="form-block"><div class="form-block-title">Добавить оборудование в эту квитанцию <small>новые позиции сохранятся тем же клиентом и квитанцией</small></div>'+
+      '<div class="eq-rows" id="officeRows"></div>'+
+      '<div style="margin-top:9px"><button type="button" class="btn btn-ghost btn-sm" data-action="office-add-row">'+icon('plus')+'Добавить оборудование</button></div>'+
+      datalistHtml('officeEqListAdd', allEquipmentNames())+datalistHtml('officeDefectListAdd', allDefectNames())+
+    '</div>';
   showFormModal({eyebrow:'Изменения офису'+(it?' · '+it.number:''), title:d.name, size:'modal-lg', body:obody, submitLabel:'Сохранить изменения офиса', footLeft:'<button type="button" class="btn btn-danger-ghost btn-sm foot-left" data-action="delete-device" data-id="'+esc(d.id)+'">'+icon('trash')+'Удалить позицию</button>', onSubmit:function(data){
     var orgName = String(data.orgName||'').trim(), inn = String(data.inn||'').trim(), contact = String(data.contact||'').trim(), phone = String(data.phone||'').trim(), email = String(data.email||'').trim();
     if(!orgName){ showToast('Укажите название организации'); return false; }
-    if(!/^[0-9]{10}$|^[0-9]{12}$/.test(inn)){ showToast('ИНН должен состоять из 10 или 12 цифр'); return false; }
-    if(!contact){ showToast('Укажите контактное лицо'); return false; }
-    if(!phone){ showToast('Укажите телефон'); return false; }
+    if(inn && !/^[0-9]{10}$|^[0-9]{12}$/.test(inn)){ showToast('ИНН должен состоять из 10 или 12 цифр'); return false; }
     var name = String(data.name||'').trim(); if(!name){ showToast('Укажите оборудование'); return false; }
     var defect = String(data.defectIntake||'').trim(); if(!defect){ showToast('Опишите дефект при приёмке'); return false; }
     var qty = Math.max(1, Math.round(num(data.qty, 1)));
@@ -6970,6 +7586,7 @@ function openDeviceModal(id, mode){
     var loc = LOCATION[data.location] ? data.location : (d.location || 'office');
     if(c){
       c.name = orgName; c.inn = inn; c.kpp = String(data.kpp||'').trim(); c.contact = contact; c.phone = phone; c.email = email;
+      syncClientData(c);
     }
     if(it){
       it.contact = contact; it.phone = phone; it.email = email; it.inn = inn; it.comment = String(data.intakeComment||'').trim();
@@ -6978,9 +7595,21 @@ function openDeviceModal(id, mode){
     d.name = name; d.model = String(data.model||'').trim(); d.serial = String(data.serial||'').trim(); d.diameter = diameter; d.qty = qty;
     d.defectIntake = defect; d.passportOriginal = !!data.passportOriginal; d.warranty = !!data.warranty;
     d.receivedAt = recDate; d.diagnosticDue = due; d.location = loc;
-    if(oldName !== d.name){ state.works.forEach(function(w){ if(w.deviceId === d.id) w.equipmentName = d.name; }); }
+if(oldName !== d.name){ state.works.forEach(function(w){ if(w.deviceId === d.id) w.equipmentName = d.name; }); }
+    var addedRows = collectOfficeRows().filter(function(x){ return x.name; });
+    var blocked = false;
+    addedRows.forEach(function(x){
+      var nm = x.name;
+      if(isFlowmeterName(nm)){
+        if(!x.diameter){ showToast('Заполните диаметр для добавленного прибора «'+nm+'»'); blocked = true; return; }
+        if(/Ду\s*\d+/i.test(nm)) nm = nm.replace(/Ду\s*\d+/i, x.diameter); else nm = nm + ' ' + x.diameter;
+      } else x.diameter = '';
+      var nd = {id:uid('d'), intakeId:it?it.id:null, clientId:c?c.id:null, name:nm, model:x.model, serial:x.serial, diameter:x.diameter, location:loc, qty:x.qty, defectIntake:x.defect, passportOriginal:x.passport, warranty:x.warranty, warrantyComment:'', comment:'', actualDefect:'', diagnosedBy:'', diagnosedAt:'', conclusion:'', recommendations:'', status:'accepted', diagnosticDue:addDays(state.settings.diagnosisDays, recDate), receivedAt:recDate, createdAt:recDate, diagnosticWorkId:'', demo:false};
+      state.devices.push(nd);
+    });
+    if(blocked) return false;
     ui.reportInitMonth = '';
-    saveState(); closeModal(); renderApp(); showToast('Изменения офиса сохранены');
+    saveState(); closeModal(); renderApp(); showToast(addedRows.length ? 'Изменения офиса сохранены, добавлено приборов: '+addedRows.length : 'Изменения офиса сохранены');
     openDeviceModal(d.id, 'view'); return true;
   }});
 }
@@ -7299,6 +7928,7 @@ function requestLoadDemo(){
     var s = state.settings;
     var fresh = normalizeState(createDemo());
     ['company','inn','kpp','ogrn','address','phone','email','bankName','bik','corrAccount','account','director','accountant','receiver','diagnosisDays'].forEach(function(k){ fresh.settings[k] = s[k]; });
+    fresh.settings.excelFillRev = 1;
     state = fresh;
     resetUiData(); saveState(); renderApp(); showToast('Демо-данные загружены');
   }});
@@ -7332,6 +7962,7 @@ function importDataFile(file){
       showToast('Файл не похож на резервную копию CRM'); return;
     }
     var incoming = normalizeState(src);
+    incoming.settings.excelFillRev = 1;
     showConfirm({eyebrow:'Импорт', title:'Заменить текущие данные?', text:'Из файла будет загружено: '+incoming.clients.length+' клиентов, '+incoming.devices.length+' приборов, '+incoming.employees.length+' сотрудников, '+incoming.works.length+' работ, '+incoming.proposals.length+' КП. Текущие данные будут заменены.', confirmLabel:'Загрузить', danger:true, onConfirm:function(){
       state = incoming; resetUiData(); saveState(); renderApp(); showToast('Данные загружены из файла');
     }});
@@ -7367,7 +7998,14 @@ document.addEventListener('click', function(e){
     case 'add-intake': openIntakeModal(); break;
     case 'intake-add-row': { var rows = document.getElementById('intakeRows'); if(rows){ rows.insertAdjacentHTML('beforeend', intakeRowHtml()); var last = rows.lastElementChild; var inp = last ? last.querySelector('input') : null; if(inp) inp.focus(); } break; }
     case 'intake-remove-row': { var row = el.closest('.eq-row'); var all = document.querySelectorAll('#intakeRows .eq-row'); if(!row) break; if(all.length <= 1){ showToast('В приёме должна быть хотя бы одна позиция оборудования'); break; } row.remove(); break; }
+    case 'office-add-row': { var rows = document.getElementById('officeRows'); if(rows) rows.insertAdjacentHTML('beforeend', officeAddRowHtml()); var last = rows ? rows.lastElementChild : null; var inp = last ? last.querySelector('input') : null; if(inp) inp.focus(); break; }
+    case 'office-remove-row': { var row = el.closest('[data-of-row]'); if(row) row.remove(); break; }
     case 'edit-device': openDeviceModal(id); break;
+    case 'open-client': { if(el.getAttribute('data-action') === 'open-client' && el.hasAttribute('data-device-id') && e.target.closest('.acc-body')) return; var inner = e.target.closest('[data-action]'); if(inner && inner !== el) return; openClientModal(id); break; }
+    case 'edit-client': openClientEditModal(id); break;
+    case 'add-device-client': openAddDeviceToClientModal(id); break;
+    case 'toggle-acc': { var item = el.closest('.acc-item'); if(item){ var bodyEl = item.querySelector('.acc-body'); var willOpen = bodyEl ? bodyEl.hasAttribute('hidden') : false; if(bodyEl) bodyEl.hidden = !willOpen; item.classList.toggle('open', willOpen); el.setAttribute('aria-expanded', willOpen ? 'true' : 'false'); } break; }
+    case 'add-intake-client': { closeModal(); openIntakeModal(id); break; }
     case 'device-mode': openDeviceModal(id, el.getAttribute('data-mode') || 'view'); break;
     case 'delete-device': requestDeleteDevice(id); break;
     case 'add-employee': openEmployeeModal(); break;
@@ -7394,8 +8032,9 @@ document.addEventListener('click', function(e){
     case 'report-none': { if(ui.reportFilters){ ui.reportFilters.employees = []; ui.reportFilters.equipment = []; ui.reportFilters.operations = []; } renderView(); break; }
     case 'print-report': { var data = buildReportData(); if(!data.rows.length){ showToast('В отчёте нет данных для печати'); break; } openDocPreview('report'); break; }
     case 'goto-report': ui.view = 'employees'; ui.empTab = 'report'; renderApp(); window.scrollTo({top:0,behavior:'auto'}); break;
-    case 'reset-equip-filter': ui.equipSearch = ''; ui.equipStatus = 'all'; ui.equipLocation = 'all'; ui.equipOverdueOnly = false; renderView(); break;
+case 'reset-equip-filter': ui.equipSearch = ''; ui.equipStatus = 'all'; ui.equipLocation = 'all'; ui.equipOverdueOnly = false; renderView(); break;
     case 'print-location-report': openDocPreview('location'); break;
+    case 'equip-mode': ui.equipMode = el.getAttribute('data-mode') === 'byClient' ? 'byClient' : 'registry'; renderView(); break;
     case 'reset-prop-filter': ui.propSearch = ''; ui.propStatus = 'all'; renderView(); break;
     case 'hide-demo': state.settings.demoHidden = true; saveState(); renderApp(); break;
     case 'clear-demo': requestClearDemo(); break;
@@ -7409,6 +8048,7 @@ document.addEventListener('click', function(e){
 document.addEventListener('input', function(e){
   var t = e.target;
   if(t.matches && t.matches('[data-eq="name"]')){ toggleIntakeDiameter(t.closest('.eq-row')); }
+  if(t.matches && t.matches('[data-of="name"]')){ toggleOfficeDiameter(t.closest('[data-of-row]')); }
   var pField = t.getAttribute ? t.getAttribute('data-prop') : null;
   if(pField === 'termDays'){ t.setAttribute('data-auto','0'); }
   else if(pField === 'name' && t.closest && t.closest('.prop-items')){
