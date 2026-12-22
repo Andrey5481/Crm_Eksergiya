@@ -220,6 +220,14 @@ a{color:var(--accent-strong);text-decoration:none}
 .cdb-item > strong{display:block;font-size:12px;font-weight:500;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
 .cdb-item.wide{grid-column:span 3}
 .acc-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft)}
+.pick-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pick-list{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow-y:auto;padding-right:3px}
+.pick-row{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:#fbfdfd;cursor:pointer;transition:background .12s,border-color .12s}
+.pick-row:hover{background:#f1f8f9;border-color:#b9cdd2}
+.pick-row input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--accent);flex:none;cursor:pointer}
+.pick-main{min-width:0;display:block}
+.pick-main strong{display:block;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--text)}
+.pick-main small{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:1px}
 @media(max-width:700px){.acc-sum{grid-template-columns:1fr 1fr;} .acc-col:nth-child(3),.acc-col:nth-child(4){grid-column:span 1}}
 @media(max-width:520px){.acc-sum{grid-template-columns:1fr 34px;} .acc-col:nth-child(1),.acc-col:nth-child(2),.acc-col:nth-child(3),.acc-col:nth-child(4){grid-column:span 1} .acc-chev{grid-column:1;grid-row:1;justify-self:end}}.toolbar-stat{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--muted);white-space:nowrap}
 .toolbar-stat strong{font-family:var(--display);font-size:15px;color:var(--text);font-weight:600}
@@ -6401,7 +6409,7 @@ function viewOverview(){
   locBlock+
   '<div class="grid-2">'+
     '<section class="card"><div class="card-head"><div><span class="eyebrow">Поручения</span><h2>Ближайшие задачи сотрудников</h2></div><button class="link-btn" data-nav="employees">Все задачи'+icon('arrow')+'</button></div><div class="card-body">'+(nextTasks.length ? '<div class="task-list">'+nextTasks.map(taskRowCompact).join('')+'</div>' : emptyBlock('task','Открытых задач нет','Назначьте сотруднику следующее действие по прибору.','<button class="btn btn-ghost btn-sm" data-action="add-task">'+icon('plus')+'Новая задача</button>'))+'</div></section>'+
-    '<section class="card"><div class="card-head"><div><span class="eyebrow">Приёмка</span><h2>Последние поступления</h2></div><button class="link-btn" data-nav="equipment">Реестр'+icon('arrow')+'</button></div><div class="card-body">'+(intakes.length ? intakes.map(function(it){ var count = state.devices.filter(function(d){ return d.intakeId===it.id; }).length; return '<div class="mini-row" data-action="open-doc" data-doc="receipt" data-id="'+esc(it.id)+'" role="button" tabindex="0"><div style="min-width:0"><div class="mini-title">'+esc(it.number)+' · '+esc(clientName(it.clientId))+'</div><div class="mini-sub">'+esc(fmtDateFull(it.date))+' · '+count+' '+plural(count,'позиция','позиции','позиций')+'</div></div><span class="mini-sub" style="text-align:right">'+esc((it.contact||'').split(' ').slice(0,2).join(' '))+'</span><span class="mini-val">'+esc(qtyLabel(sumQty(state.devices.filter(function(d){ return d.intakeId===it.id; }))))+'</span></div>'; }).join('') : emptyBlock('receipt','Приёмок пока нет','Оформите первый приём оборудования — квитанция сформируется автоматически.','<button class="btn btn-primary btn-sm" data-action="add-intake">'+icon('plus')+'Новый приём</button>'))+'</div></section>'+
+    '<section class="card"><div class="card-head"><div><span class="eyebrow">Приёмка</span><h2>Последние поступления</h2></div><button class="link-btn" data-nav="equipment">Реестр'+icon('arrow')+'</button></div><div class="card-body">'+(intakes.length ? intakes.map(function(it){ var count = state.devices.filter(function(d){ return d.intakeId===it.id; }).length; return '<div class="mini-row" data-action="open-receipt-picker" data-id="'+esc(it.id)+'" role="button" tabindex="0"><div style="min-width:0"><div class="mini-title">'+esc(it.number)+' · '+esc(clientName(it.clientId))+'</div><div class="mini-sub">'+esc(fmtDateFull(it.date))+' · '+count+' '+plural(count,'позиция','позиции','позиций')+'</div></div><span class="mini-sub" style="text-align:right">'+esc((it.contact||'').split(' ').slice(0,2).join(' '))+'</span><span class="mini-val">'+esc(qtyLabel(sumQty(state.devices.filter(function(d){ return d.intakeId===it.id; }))))+'</span></div>'; }).join('') : emptyBlock('receipt','Приёмок пока нет','Оформите первый приём оборудования — квитанция сформируется автоматически.','<button class="btn btn-primary btn-sm" data-action="add-intake">'+icon('plus')+'Новый приём</button>'))+'</div></section>'+
   '</div>'+
   '<div class="grid-2 even">'+
     '<section class="card"><div class="card-head"><div><span class="eyebrow">'+(mWorks.length ? 'Выполнено за месяц' : 'Журнал работ')+'</span><h2>Работы сотрудников — '+esc(monthLabel(month))+'</h2></div><button class="link-btn" data-action="goto-report">Отчёт за месяц'+icon('arrow')+'</button></div><div class="card-body">'+(empTotals.length ? empTotals.map(function(x){ return '<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center;padding:6px 0"><span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(x.name)+'</span><div style="height:8px;border-radius:4px;background:#e9f0f1;overflow:hidden"><div style="height:100%;border-radius:4px;background:#4f8ea3;width:'+Math.max(3,Math.round(x.qty/maxEmp*100))+'%"></div></div><span style="font-family:var(--display);font-size:13px;font-weight:600;text-align:right;white-space:nowrap">'+nf(x.qty)+' шт.</span></div>'; }).join('') : emptyBlock('tool','Работ за месяц пока нет','Выполненные работы добавляются в карточках оборудования — отчёт сотрудников строится из них автоматически.','<button class="btn btn-ghost btn-sm" data-nav="equipment">Перейти к заказчикам</button>'))+'</div></section>'+
@@ -6509,7 +6517,7 @@ function clientWindowRows(devs){
       '<td>'+deviceStatusBadge(d.status)+'<span class="cell-sub">'+(d.diagnosedAt?'диагностика '+esc(fmtDateDot(d.diagnosedAt)):'срок '+esc(fmtDateDot(d.diagnosticDue)))+'</span></td>'+
       '<td>'+(it?'<span class="cell-strong">'+esc(it.number)+'</span><span class="cell-sub">'+esc(fmtDateDot(d.receivedAt))+'</span>':'—')+'</td>'+
       '<td><div style="display:flex;flex-direction:column;gap:3px;align-items:flex-start">'+flags+'</div></td>'+
-      '<td><div class="reg-actions"><button class="icon-btn" data-action="open-doc" data-doc="receipt" data-id="'+esc(d.intakeId)+'" title="Квитанция приёма-передачи" aria-label="Квитанция по прибору '+esc(d.name)+'">'+icon('receipt')+'</button><button class="icon-btn" data-action="open-doc" data-doc="act" data-id="'+esc(d.id)+'" title="Акт технического состояния" aria-label="Акт по прибору '+esc(d.name)+'">'+icon('act')+'</button><button class="icon-btn" data-action="edit-device" data-id="'+esc(d.id)+'" title="Карточка прибора" aria-label="Открыть карточку прибора '+esc(d.name)+'">'+icon('edit')+'</button></div></td></tr>';
+      '<td><div class="reg-actions"><button class="icon-btn" data-action="open-receipt-picker" data-id="'+esc(d.intakeId)+'" data-device-id="'+esc(d.id)+'" title="Квитанция приёма-передачи" aria-label="Квитанция по прибору '+esc(d.name)+'">'+icon('receipt')+'</button><button class="icon-btn" data-action="open-doc" data-doc="act" data-id="'+esc(d.id)+'" title="Акт технического состояния" aria-label="Акт по прибору '+esc(d.name)+'">'+icon('act')+'</button><button class="icon-btn" data-action="edit-device" data-id="'+esc(d.id)+'" title="Карточка прибора" aria-label="Открыть карточку прибора '+esc(d.name)+'">'+icon('edit')+'</button></div></td></tr>';
   }).join('');
 }
 function deviceWorksLines(d){
@@ -6552,7 +6560,7 @@ function clientDeviceBlock(d){
         '<div class="cdb-item wide"><span>Дополнительный комментарий</span><strong>'+(d.comment?esc(d.comment):'—')+'</strong></div>'+
       '</div>'+
       '<div class="acc-actions">'+
-        '<button type="button" class="btn btn-primary btn-sm" data-action="open-doc" data-doc="receipt" data-id="'+esc(d.intakeId)+'">'+icon('printer')+'Напечатать квитанцию'+(it?' '+esc(it.number):'')+'</button>'+
+        '<button type="button" class="btn btn-primary btn-sm" data-action="open-receipt-picker" data-id="'+esc(d.intakeId)+'" data-device-id="'+esc(d.id)+'">'+icon('printer')+'Напечатать квитанцию'+(it?' '+esc(it.number):'')+'</button>'+
         '<button type="button" class="btn btn-ghost btn-sm" data-action="open-doc" data-doc="act" data-id="'+esc(d.id)+'">'+icon('act')+'Акт технического состояния</button>'+
         '<button type="button" class="btn btn-ghost btn-sm" data-action="edit-device" data-id="'+esc(d.id)+'">'+icon('edit')+'Карточка прибора</button>'+
       '</div>'+
@@ -6589,7 +6597,7 @@ function clientDeviceBlock(d){
     : '<p class="note-text" style="margin:0">У заказчика пока нет приборов. Нажмите «Добавить оборудование», чтобы создать первый прибор в его квитанции.</p>';
   var intakeRows = intakes.map(function(it){
     var cnt = state.devices.filter(function(d){ return d.intakeId === it.id; }).length;
-    return '<div class="mini-row" data-action="open-doc" data-doc="receipt" data-id="'+esc(it.id)+'" role="button" tabindex="0"><div style="min-width:0"><div class="mini-title">'+esc(it.number)+' от '+esc(fmtDateDot(it.date))+'</div><div class="mini-sub">'+cnt+' '+plural(cnt,'прибор','прибора','приборов')+' · '+fmtQty(sumQty(state.devices.filter(function(d){ return d.intakeId === it.id; })))+' шт.</div></div><span class="mini-sub">'+esc((it.contact||c.contact)||'контакт не указан')+'</span><button type="button" class="icon-btn" data-action="open-doc" data-doc="receipt" data-id="'+esc(it.id)+'" title="Открыть квитанцию" aria-label="Открыть квитанцию '+esc(it.number)+'">'+icon('receipt')+'</button></div>';
+    return '<div class="mini-row" data-action="open-receipt-picker" data-id="'+esc(it.id)+'" role="button" tabindex="0"><div style="min-width:0"><div class="mini-title">'+esc(it.number)+' от '+esc(fmtDateDot(it.date))+'</div><div class="mini-sub">'+cnt+' '+plural(cnt,'прибор','прибора','приборов')+' · '+fmtQty(sumQty(state.devices.filter(function(d){ return d.intakeId === it.id; })))+' шт.</div></div><span class="mini-sub">'+esc((it.contact||c.contact)||'контакт не указан')+'</span><button type="button" class="icon-btn" data-action="open-receipt-picker" data-id="'+esc(it.id)+'" title="Открыть квитанцию" aria-label="Открыть квитанцию '+esc(it.number)+'">'+icon('receipt')+'</button></div>';
   }).join('');
   return '<div class="client-window">'+
     '<div class="client-window-head"><div><div class="client-window-name">'+esc(c.name)+'</div>'+(contacts?'<span class="cell-sub">'+esc(contacts)+'</span>':'<span class="cell-sub">контакты и реквизиты не заполнены</span>')+stats+'</div>'+
@@ -7000,10 +7008,16 @@ function docSignatureBlock(rows){
     return '<div><div class="doc-signature"><span class="label">'+esc(r.label)+'</span><span class="line"></span><span>'+esc(r.name||'')+'</span></div><div class="doc-sign-foot">'+esc(r.foot||'подпись')+'</div></div>';
   }).join('')+'</div>';
 }
-function buildReceiptDoc(intakeId){
+function buildReceiptDoc(intakeId, opts){
+  opts = opts || {};
   var it = findIntake(intakeId); if(!it) return null;
   var c = findClient(it.clientId);
-  var list = state.devices.filter(function(d){ return d.intakeId === it.id; });
+  var all = state.devices.filter(function(d){ return d.intakeId === it.id; });
+  var list = all;
+  if(opts.deviceIds && opts.deviceIds.length){
+    var allowed = {}; opts.deviceIds.forEach(function(id){ allowed[id] = true; });
+    list = all.filter(function(d){ return allowed[d.id]; });
+  }
   if(!list.length) return null;
   var s = state.settings;
   var rows = list.map(function(d, i){
@@ -7149,9 +7163,34 @@ function buildProposalDoc(proposalId){
     docFooter('Коммерческое предложение '+p.number);
   return {title:'Коммерческое предложение — '+p.number, sub:p.buyerName, html:html};
 }
+function openReceiptPicker(intakeId, presetDeviceId){
+  var it = findIntake(intakeId); if(!it) return;
+  var devs = state.devices.filter(function(d){ return d.intakeId === intakeId; }).sort(function(a,b){
+    var ao = isDiagOverdue(a) ? 0 : 1, bo = isDiagOverdue(b) ? 0 : 1;
+    if(ao !== bo) return ao - bo;
+    return String(a.name).localeCompare(String(b.name),'ru') || String(a.serial).localeCompare(String(b.serial),'ru');
+  });
+  if(!devs.length){ showToast('В квитанции нет оборудования'); return; }
+  var preset = presetDeviceId && devs.some(function(d){ return d.id === presetDeviceId; }) ? presetDeviceId : '';
+  var rows = devs.map(function(d){
+    var checked = preset ? d.id === preset : true;
+    var details = [d.serial ? 'зав. № '+d.serial : '', nf(d.qty)+' шт.', (DEVICE_STATUS[d.status]||DEVICE_STATUS.accepted).label, d.defectIntake || ''].filter(Boolean).join(' · ');
+    return '<label class="pick-row"><input type="checkbox" value="'+esc(d.id)+'"'+(checked?' checked':'')+'><span class="pick-main"><strong>'+esc(d.name)+'</strong><small>'+esc(details)+'</small></span></label>';
+  }).join('');
+  var body = '<div class="device-readonly-note">'+icon('receipt')+'<span>Отметьте оборудование, которое включить в печатную квитанцию <strong>№ '+esc(it.number)+'</strong>. Снятые галочки не попадут в документ.</span></div>'+
+    '<div class="pick-controls"><span class="note-text" style="margin:0">Оборудование заказчика — '+devs.length+' '+plural(devs.length,'прибор','прибора','приборов')+'</span><span style="margin-left:auto;display:flex;gap:10px"><button type="button" class="link-btn" data-action="pick-all">Выбрать всё</button><button type="button" class="link-btn" data-action="pick-none">Снять всё</button></span></div>'+
+    '<div class="pick-list">'+rows+'</div>';
+  showFormModal({eyebrow:'Квитанция '+it.number+' · '+clientName(it.clientId), title:'Какое оборудование включить в квитанцию', size:'modal-lg', body:body, submitLabel:'Сформировать квитанцию', onSubmit:function(data, form){
+    var ids = Array.prototype.slice.call(form.querySelectorAll('.pick-row input[type="checkbox"]:checked')).map(function(x){ return x.value; });
+    if(!ids.length){ showToast('Отметьте хотя бы один прибор для квитанции'); return false; }
+    closeModal();
+    openDocPreview('receipt', intakeId, {deviceIds:ids});
+    return true;
+  }});
+}
 function openDocPreview(type, id, extra){
   var doc = null;
-  if(type === 'receipt') doc = buildReceiptDoc(id);
+  if(type === 'receipt') doc = buildReceiptDoc(id, extra);
   else if(type === 'act') doc = buildActDoc(id);
   else if(type === 'report') doc = buildReportDoc();
   else if(type === 'location') doc = buildLocationReportDoc();
@@ -7470,7 +7509,7 @@ function openDeviceModal(id, mode){
     var vbody = tabs + deviceStatusLine(d, od) + deviceReadonlyBody(d);
     var vfooter = '<button type="button" class="btn btn-danger-ghost btn-sm foot-left" data-action="delete-device" data-id="'+esc(d.id)+'">'+icon('trash')+'Удалить позицию</button>'+
       (c?'<button type="button" class="btn btn-ghost" data-action="open-client" data-id="'+esc(c.id)+'">'+icon('users')+'Карточка заказчика</button>':'')+
-      '<button type="button" class="btn btn-ghost" data-action="open-doc" data-doc="receipt" data-id="'+esc(d.intakeId)+'">'+icon('receipt')+'Квитанция</button>'+
+      '<button type="button" class="btn btn-ghost" data-action="open-receipt-picker" data-id="'+esc(d.intakeId)+'" data-device-id="'+esc(d.id)+'">'+icon('receipt')+'Квитанция</button>'+
       '<button type="button" class="btn btn-ghost" data-action="open-doc" data-doc="act" data-id="'+esc(d.id)+'">'+icon('act')+'Акт</button>'+
       '<button type="button" class="btn btn-primary" data-action="close-modal">Закрыть</button>';
     showInfoModal({eyebrow:'Карточка прибора'+(it?' · '+it.number:''), title:d.name, size:'modal-lg', body:vbody, footer:vfooter});
@@ -8000,6 +8039,9 @@ document.addEventListener('click', function(e){
     case 'close-doc': closeDocPreview(); break;
     case 'print-doc': printDoc(); break;
     case 'open-doc': openDocPreview(el.getAttribute('data-doc'), id); break;
+    case 'open-receipt-picker': openReceiptPicker(id, el.getAttribute('data-device-id') || ''); break;
+    case 'pick-all': { var pfAll = document.getElementById('modalForm'); if(pfAll) pfAll.querySelectorAll('.pick-row input[type="checkbox"]').forEach(function(x){ x.checked = true; }); break; }
+    case 'pick-none': { var pfNone = document.getElementById('modalForm'); if(pfNone) pfNone.querySelectorAll('.pick-row input[type="checkbox"]').forEach(function(x){ x.checked = false; }); break; }
     case 'add-intake': openIntakeModal(); break;
     case 'intake-add-row': { var rows = document.getElementById('intakeRows'); if(rows){ rows.insertAdjacentHTML('beforeend', intakeRowHtml()); var last = rows.lastElementChild; var inp = last ? last.querySelector('input') : null; if(inp) inp.focus(); } break; }
     case 'intake-remove-row': { var row = el.closest('.eq-row'); var all = document.querySelectorAll('#intakeRows .eq-row'); if(!row) break; if(all.length <= 1){ showToast('В приёме должна быть хотя бы одна позиция оборудования'); break; } row.remove(); break; }
