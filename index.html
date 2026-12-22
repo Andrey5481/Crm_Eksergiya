@@ -177,21 +177,24 @@ a{color:var(--accent-strong);text-decoration:none}
 .cg-overdue .icon{width:11px;height:11px}
 .cg-meta{font-size:11px;color:var(--muted);line-height:1.4}
 .cg-meta strong{color:var(--text);font-weight:600}
-.client-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
-.client-card{padding:13px 15px;cursor:pointer;transition:border-color .15s,box-shadow .15s;display:flex;flex-direction:column;gap:8px}
-.client-card:hover{border-color:#b9cdd2;box-shadow:0 4px 14px rgba(20,40,50,.09)}
-.cc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.cc-name{font-family:var(--display);font-size:15px;font-weight:600;color:var(--text);line-height:1.25;margin-bottom:2px}
-.cc-top .cell-sub{display:block}
-.cc-count{flex:none;font-size:10.5px;font-weight:700;color:#345864;background:#e9f2f4;border:1px solid #cfe0e4;border-radius:12px;padding:3px 8px;white-space:nowrap}
-.cc-sum{display:flex;gap:5px;flex-wrap:wrap}
-.cc-statuses{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.client-cards{display:flex;flex-direction:column;gap:7px}
+.client-card{padding:10px 14px;cursor:pointer;transition:border-color .15s,box-shadow .15s;display:grid;grid-template-columns:minmax(220px,1.35fr) minmax(300px,2fr) minmax(180px,1fr) auto;gap:8px 16px;align-items:center}
+.client-card:hover{border-color:#b9cdd2;box-shadow:0 3px 12px rgba(20,40,55,.09)}
+.cc-main{min-width:0}
+.cc-name{font-family:var(--display);font-size:14px;font-weight:600;color:var(--text);line-height:1.25;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-main .cell-sub{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-mid{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cc-sum{display:flex;gap:4px;flex-wrap:wrap}
+.cc-statuses{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .cc-st{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted)}
 .cc-st b{font-family:var(--display);font-size:11.5px;color:var(--text)}
-.cc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line-soft);padding-top:8px;margin-top:auto}
-.cc-receipt{font-size:11px;color:var(--muted);line-height:1.35}
+.cc-side{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0;border-left:1px solid var(--line-soft);padding-left:14px}
+.cc-count{font-size:10.5px;font-weight:700;color:#345864;background:#e9f2f4;border:1px solid #cfe0e4;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.cc-receipt{font-size:10.5px;color:var(--muted);line-height:1.35}
 .cc-receipt strong{color:var(--text)}
-.acc-list{display:flex;flex-direction:column;gap:8px}
+.cc-act{display:flex;justify-content:flex-end}
+@media(max-width:1050px){.client-card{grid-template-columns:minmax(0,1fr) auto;align-items:start}.cc-mid{grid-column:1/-1;order:3}.cc-side{grid-column:1;order:4;border-left:0;padding-left:0;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}.cc-act{grid-column:2;order:2;grid-row:1}}
+@media(max-width:560px){.client-card{grid-template-columns:1fr}.cc-act{grid-column:1;grid-row:auto;order:5;justify-content:flex-start}.cc-side{order:4}}.acc-list{display:flex;flex-direction:column;gap:8px}
 .acc-item{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .acc-item.overdue{border-color:#e6b3ad;box-shadow:inset 4px 0 0 var(--red)}
 .acc-item.open{border-color:#9fc0c9;box-shadow:0 3px 12px rgba(20,40,50,.08)}
@@ -6443,11 +6446,13 @@ function viewEquipment(){
     }).filter(Boolean).join('');
     var contacts = clientContactsLine(c);
     return '<article class="card client-card" data-action="open-client" data-id="'+esc(c.id)+'" tabindex="0" role="button" aria-label="Открыть карточку заказчика '+esc(c.name)+'">'+
-      '<div class="cc-top"><div style="min-width:0"><div class="cc-name">'+esc(c.name)+'</div>'+(contacts?'<div class="cell-sub">'+esc(contacts)+'</div>':'<div class="cell-sub">контакты и реквизиты не заполнены</div>')+'</div>'+
-      '<span class="cc-count">'+devs.length+' '+pluralWord(devs.length,['прибор','прибора','приборов'])+'</span></div>'+
-      (devs.length ? '<div class="cc-sum"><span class="flag">Всего: '+devs.length+' · '+fmtQty(sumQty(devs))+' шт.</span><span class="flag">В работе: '+active.length+'</span><span class="flag flag-loc-office">В офисе: '+office+'</span><span class="flag flag-loc-flow">На проливной: '+flow+'</span>'+(over?'<span class="flag" style="background:#fbe7e5;color:#9b3229">'+icon('alert')+'Просрочено: '+over+'</span>':'')+'</div>' : '<div class="cc-sum"><span class="flag flag-no">Оборудования пока нет</span></div>')+
-      (statusCounts?'<div class="cc-statuses">'+statusCounts+'</div>':'')+
-      '<div class="cc-foot"><span class="cc-receipt">'+receipt+'</span><button type="button" class="btn btn-ghost btn-sm" data-action="open-client" data-id="'+esc(c.id)+'">'+icon('users')+'Открыть карточку</button></div>'+
+      '<div class="cc-main"><div class="cc-name">'+esc(c.name)+'</div>'+(contacts?'<div class="cell-sub">'+esc(contacts)+'</div>':'<div class="cell-sub">контакты и реквизиты не заполнены</div>')+'</div>'+
+      '<div class="cc-mid">'+
+        (devs.length ? '<div class="cc-sum"><span class="flag">Всего: '+devs.length+' · '+fmtQty(sumQty(devs))+' шт.</span><span class="flag">В работе: '+active.length+'</span><span class="flag flag-loc-office">В офисе: '+office+'</span><span class="flag flag-loc-flow">На проливной: '+flow+'</span>'+(over?'<span class="flag" style="background:#fbe7e5;color:#9b3229">'+icon('alert')+'Просрочено: '+over+'</span>':'')+'</div>' : '<div class="cc-sum"><span class="flag flag-no">Оборудования пока нет</span></div>')+
+        (statusCounts?'<div class="cc-statuses">'+statusCounts+'</div>':'')+
+      '</div>'+
+      '<div class="cc-side"><span class="cc-count">'+devs.length+' '+pluralWord(devs.length,['прибор','прибора','приборов'])+'</span><span class="cc-receipt">'+receipt+'</span></div>'+
+      '<div class="cc-act"><button type="button" class="btn btn-ghost btn-sm" data-action="open-client" data-id="'+esc(c.id)+'">'+icon('users')+'Открыть</button></div>'+
     '</article>';
   }).join('');
   var devCount = clients.reduce(function(acc,c){ return acc + (allDevs[c.id] || []).length; }, 0);
